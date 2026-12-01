@@ -1,211 +1,211 @@
 {
-  "updated": "2026-11-30 07:17",
+  "updated": "2026-12-01 07:21",
   "indicadores": {
     "VIX": {
       "nombre": "VIX Volatilidad",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 23.81,
-      "fecha": "2026-11-27",
-      "chg_1d": -11.16,
-      "chg_1sem": -33.66,
-      "chg_1mes": 38.43
+      "valor": 21.96,
+      "fecha": "2026-11-30",
+      "chg_1d": -7.77,
+      "chg_1sem": -17.51,
+      "chg_1mes": 13.08
     },
     "SP500": {
       "nombre": "S&P 500",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 7297.49,
-      "fecha": "2026-11-27",
-      "chg_1d": 1.6,
-      "chg_1sem": 1.7,
-      "chg_1mes": -5.77
+      "valor": 7344.73,
+      "fecha": "2026-11-30",
+      "chg_1d": 0.65,
+      "chg_1sem": 6.29,
+      "chg_1mes": -4.87
     },
     "NASDAQ": {
       "nombre": "NASDAQ Composite",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 24129.5,
-      "fecha": "2026-11-27",
-      "chg_1d": 2.31,
-      "chg_1sem": 1.05,
-      "chg_1mes": -9.12
+      "valor": 24479.21,
+      "fecha": "2026-11-30",
+      "chg_1d": 1.45,
+      "chg_1sem": 8.23,
+      "chg_1mes": -6.51
     },
     "STOXX50": {
       "nombre": "Euro Stoxx 50",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 6089.2,
-      "fecha": "2026-11-27",
-      "chg_1d": 1.24,
-      "chg_1sem": 2.48,
-      "chg_1mes": -1.9
+      "valor": 6092.09,
+      "fecha": "2026-11-30",
+      "chg_1d": 0.05,
+      "chg_1sem": 0.29,
+      "chg_1mes": -0.64
     },
     "US10Y": {
       "nombre": "Bono EEUU 10 años",
       "unidad": "%",
       "decimales": 3,
       "chg_unit": "bp",
-      "valor": 4.936,
-      "fecha": "2026-11-27",
-      "chg_1d": 8.8,
-      "chg_1sem": -11.6,
-      "chg_1mes": -10.9
+      "valor": 4.923,
+      "fecha": "2026-11-30",
+      "chg_1d": -1.3,
+      "chg_1sem": 1.1,
+      "chg_1mes": -6.6
     },
     "US13W": {
       "nombre": "T-Bill 13 semanas",
       "unidad": "%",
       "decimales": 3,
       "chg_unit": "bp",
-      "valor": 4.153,
-      "fecha": "2026-11-27",
-      "chg_1d": -0.2,
-      "chg_1sem": 0.6,
-      "chg_1mes": 15.8
+      "valor": 4.147,
+      "fecha": "2026-11-30",
+      "chg_1d": -0.6,
+      "chg_1sem": 2.5,
+      "chg_1mes": 14.9
     },
     "EURUSD": {
       "nombre": "EUR / USD",
       "unidad": "",
       "decimales": 4,
       "chg_unit": "%",
-      "valor": 1.0921,
-      "fecha": "2026-11-30",
-      "chg_1d": -0.46,
-      "chg_1sem": -0.46,
-      "chg_1mes": -2.34
+      "valor": 1.0894,
+      "fecha": "2026-12-01",
+      "chg_1d": -0.36,
+      "chg_1sem": -0.13,
+      "chg_1mes": -2.36
     },
     "USDIDX": {
       "nombre": "Índice USD (DXY)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 104.21,
-      "fecha": "2026-11-30",
-      "chg_1d": 0.19,
-      "chg_1sem": 0.39,
-      "chg_1mes": 2.13
+      "valor": 104.38,
+      "fecha": "2026-12-01",
+      "chg_1d": -0.01,
+      "chg_1sem": 0.06,
+      "chg_1mes": 2.45
     },
     "GOLD": {
       "nombre": "Oro (USD/oz)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 3688.0,
-      "fecha": "2026-11-30",
-      "chg_1d": 1.33,
-      "chg_1sem": 4.91,
-      "chg_1mes": -8.52
+      "valor": 3672.8,
+      "fecha": "2026-12-01",
+      "chg_1d": 0.19,
+      "chg_1sem": 0.59,
+      "chg_1mes": -5.8
     },
     "OIL": {
       "nombre": "Petróleo WTI (USD/bbl)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 84.34,
-      "fecha": "2026-11-30",
-      "chg_1d": 1.52,
-      "chg_1sem": 0.43,
-      "chg_1mes": -17.31
+      "valor": 83.94,
+      "fecha": "2026-12-01",
+      "chg_1d": 1.87,
+      "chg_1sem": 4.7,
+      "chg_1mes": -19.38
     },
     "COPPER": {
       "nombre": "Cobre (USD/lb)",
       "unidad": "",
       "decimales": 4,
       "chg_unit": "%",
-      "valor": 5.631,
-      "fecha": "2026-11-30",
-      "chg_1d": 2.07,
-      "chg_1sem": 2.81,
-      "chg_1mes": -14.44
+      "valor": 5.608,
+      "fecha": "2026-12-01",
+      "chg_1d": 2.67,
+      "chg_1sem": -0.34,
+      "chg_1mes": -13.17
     },
     "URANIUM": {
       "nombre": "Uranio · Cameco (USD)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 63.97,
-      "fecha": "2026-11-27",
-      "chg_1d": 3.93,
-      "chg_1sem": 4.15,
-      "chg_1mes": -23.7
+      "valor": 65.64,
+      "fecha": "2026-11-30",
+      "chg_1d": 2.88,
+      "chg_1sem": 13.47,
+      "chg_1mes": -21.17
     },
     "GAS": {
       "nombre": "Gas Natural (USD/MMBtu)",
       "unidad": "",
       "decimales": 3,
       "chg_unit": "%",
-      "valor": 3.449,
-      "fecha": "2026-11-30",
-      "chg_1d": -1.2,
-      "chg_1sem": 1.11,
-      "chg_1mes": 16.84
+      "valor": 3.43,
+      "fecha": "2026-12-01",
+      "chg_1d": 1.39,
+      "chg_1sem": 7.73,
+      "chg_1mes": 18.36
     },
     "XLU": {
       "nombre": "Utilities EEUU (XLU)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 43.73,
-      "fecha": "2026-11-27",
-      "chg_1d": 0.28,
-      "chg_1sem": 1.67,
-      "chg_1mes": 2.92
+      "valor": 43.56,
+      "fecha": "2026-11-30",
+      "chg_1d": -0.39,
+      "chg_1sem": 2.04,
+      "chg_1mes": 0.97
     },
     "SOX": {
       "nombre": "Semiconductores (SOX)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 9186.71,
-      "fecha": "2026-11-27",
-      "chg_1d": 4.69,
-      "chg_1sem": -2.47,
-      "chg_1mes": -21.37
+      "valor": 9438.71,
+      "fecha": "2026-11-30",
+      "chg_1d": 2.74,
+      "chg_1sem": 12.25,
+      "chg_1mes": -18.05
     },
     "ROBO": {
       "nombre": "Robótica global (ROBO ETF)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 67.54,
-      "fecha": "2026-11-27",
-      "chg_1d": 3.37,
-      "chg_1sem": 0.67,
-      "chg_1mes": -13.52
+      "valor": 68.85,
+      "fecha": "2026-11-30",
+      "chg_1d": 1.94,
+      "chg_1sem": 10.05,
+      "chg_1mes": -11.61
     },
     "QTUM": {
       "nombre": "Computación Cuántica (QTUM)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 120.25,
-      "fecha": "2026-11-27",
-      "chg_1d": 3.64,
-      "chg_1sem": 0.45,
-      "chg_1mes": -16.42
+      "valor": 123.77,
+      "fecha": "2026-11-30",
+      "chg_1d": 2.93,
+      "chg_1sem": 11.07,
+      "chg_1mes": -12.31
     },
     "BTC": {
       "nombre": "Bitcoin (USD)",
       "unidad": "",
       "decimales": 0,
       "chg_unit": "%",
-      "valor": 59925.46,
-      "fecha": "2026-11-30",
-      "chg_1d": -0.06,
-      "chg_1sem": -0.75,
-      "chg_1mes": -20.34
+      "valor": 60434.59,
+      "fecha": "2026-12-01",
+      "chg_1d": 1.51,
+      "chg_1sem": -0.1,
+      "chg_1mes": -18.02
     },
     "SPREAD": {
       "nombre": "Curva tipos 10Y−13W",
       "unidad": "%",
       "decimales": 3,
       "chg_unit": "bp",
-      "valor": 0.783,
-      "fecha": "2026-11-27",
+      "valor": 0.776,
+      "fecha": "2026-11-30",
       "chg_1d": null,
       "chg_1sem": null,
       "chg_1mes": null
@@ -215,11 +215,11 @@
       "unidad": "%",
       "decimales": 2,
       "chg_unit": "bp",
-      "valor": 2.73,
-      "fecha": "2026-11-25",
+      "valor": 2.79,
+      "fecha": "2026-11-27",
       "chg_1d": null,
-      "chg_1sem": -15.0,
-      "chg_1mes": 7.0
+      "chg_1sem": 2.0,
+      "chg_1mes": 12.0
     },
     "BREAKEVEN": {
       "nombre": "Inflación esperada 10a",
@@ -227,10 +227,10 @@
       "decimales": 2,
       "chg_unit": "bp",
       "valor": 2.15,
-      "fecha": "2026-11-27",
+      "fecha": "2026-11-30",
       "chg_1d": null,
-      "chg_1sem": 0.0,
-      "chg_1mes": -23.0
+      "chg_1sem": 2.0,
+      "chg_1mes": -19.0
     },
     "M2": {
       "nombre": "M2 EE.UU. (bn $)",
@@ -259,20 +259,20 @@
       "unidad": "%",
       "decimales": 2,
       "chg_unit": "bp",
-      "valor": 3.77,
-      "fecha": "2026-11-26",
+      "valor": 3.68,
+      "fecha": "2026-11-27",
       "chg_1d": null,
-      "chg_1sem": 25.0,
-      "chg_1mes": 59.0
+      "chg_1sem": -8.0,
+      "chg_1mes": 54.0
     },
     "COPPER_STOCK": {
       "nombre": "Inventario cobre LME (t)",
       "unidad": "t",
       "decimales": 0,
       "chg_unit": "%",
-      "valor": 338325,
-      "fecha": "2026-11-30",
-      "chg_1d": 0.12,
+      "valor": 346175,
+      "fecha": "2026-12-01",
+      "chg_1d": 2.32,
       "chg_1sem": null,
       "chg_1mes": null
     },
@@ -281,9 +281,9 @@
       "unidad": "$",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 89.38,
-      "fecha": "2026-11-30",
-      "chg_1d": -0.13,
+      "valor": 89.88,
+      "fecha": "2026-12-01",
+      "chg_1d": 0.43,
       "chg_1sem": null,
       "chg_1mes": null
     }
