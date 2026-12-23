@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22 07:11",
+  "updated": "2026-12-23 07:11",
   "indicadores": {
     "VIX": {
       "nombre": "VIX Volatilidad",
@@ -18,7 +18,7 @@
       "decimales": 2,
       "chg_unit": "%",
       "valor": 7349.16,
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "chg_1d": 0.66,
       "chg_1sem": 5.22,
       "chg_1mes": 2.42
@@ -29,7 +29,7 @@
       "decimales": 2,
       "chg_unit": "%",
       "valor": 25017.28,
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "chg_1d": 0.52,
       "chg_1sem": 7.33,
       "chg_1mes": 4.77
@@ -72,55 +72,55 @@
       "unidad": "",
       "decimales": 4,
       "chg_unit": "%",
-      "valor": 1.0689,
-      "fecha": "2026-12-22",
-      "chg_1d": 0.07,
-      "chg_1sem": -0.5,
-      "chg_1mes": -2.58
+      "valor": 1.0687,
+      "fecha": "2026-12-23",
+      "chg_1d": -0.19,
+      "chg_1sem": -0.68,
+      "chg_1mes": -2.03
     },
     "USDIDX": {
       "nombre": "Índice USD (DXY)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 106.3,
-      "fecha": "2026-12-22",
-      "chg_1d": 0.13,
-      "chg_1sem": 0.55,
-      "chg_1mes": 2.4
+      "valor": 106.29,
+      "fecha": "2026-12-23",
+      "chg_1d": 0.12,
+      "chg_1sem": 0.54,
+      "chg_1mes": 2.39
     },
     "GOLD": {
       "nombre": "Oro (USD/oz)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 3608.9,
-      "fecha": "2026-12-22",
-      "chg_1d": -0.74,
-      "chg_1sem": -3.46,
-      "chg_1mes": 2.66
+      "valor": 3611.2,
+      "fecha": "2026-12-23",
+      "chg_1d": 0.11,
+      "chg_1sem": -0.76,
+      "chg_1mes": -1.1
     },
     "OIL": {
       "nombre": "Petróleo WTI (USD/bbl)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 81.69,
-      "fecha": "2026-12-22",
-      "chg_1d": -0.31,
-      "chg_1sem": 7.37,
-      "chg_1mes": -2.73
+      "valor": 83.4,
+      "fecha": "2026-12-23",
+      "chg_1d": -1.11,
+      "chg_1sem": 6.46,
+      "chg_1mes": 4.03
     },
     "COPPER": {
       "nombre": "Cobre (USD/lb)",
       "unidad": "",
       "decimales": 4,
       "chg_unit": "%",
-      "valor": 5.4525,
-      "fecha": "2026-12-22",
-      "chg_1d": 0.67,
-      "chg_1sem": 3.99,
-      "chg_1mes": -0.45
+      "valor": 5.441,
+      "fecha": "2026-12-23",
+      "chg_1d": 0.97,
+      "chg_1sem": 4.18,
+      "chg_1mes": -3.31
     },
     "URANIUM": {
       "nombre": "Uranio · Cameco (USD)",
@@ -128,7 +128,7 @@
       "decimales": 2,
       "chg_unit": "%",
       "valor": 67.38,
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "chg_1d": -0.62,
       "chg_1sem": 5.99,
       "chg_1mes": 9.99
@@ -138,11 +138,11 @@
       "unidad": "",
       "decimales": 3,
       "chg_unit": "%",
-      "valor": 3.621,
-      "fecha": "2026-12-22",
-      "chg_1d": 3.49,
-      "chg_1sem": -6.0,
-      "chg_1mes": 6.16
+      "valor": 3.533,
+      "fecha": "2026-12-23",
+      "chg_1d": -1.29,
+      "chg_1sem": -9.34,
+      "chg_1mes": 10.96
     },
     "XLU": {
       "nombre": "Utilities EEUU (XLU)",
@@ -150,7 +150,7 @@
       "decimales": 2,
       "chg_unit": "%",
       "valor": 42.84,
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "chg_1d": 0.52,
       "chg_1sem": 2.46,
       "chg_1mes": 0.42
@@ -172,7 +172,7 @@
       "decimales": 2,
       "chg_unit": "%",
       "valor": 72.61,
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "chg_1d": 1.94,
       "chg_1sem": 10.12,
       "chg_1mes": 8.23
@@ -183,7 +183,7 @@
       "decimales": 2,
       "chg_unit": "%",
       "valor": 132.9,
-      "fecha": "2026-12-21",
+      "fecha": "2026-12-22",
       "chg_1d": -0.82,
       "chg_1sem": 9.83,
       "chg_1mes": 11.02
@@ -193,11 +193,11 @@
       "unidad": "",
       "decimales": 0,
       "chg_unit": "%",
-      "valor": 44766.99,
-      "fecha": "2026-12-22",
-      "chg_1d": -0.48,
-      "chg_1sem": -0.01,
-      "chg_1mes": -24.91
+      "valor": 47315.35,
+      "fecha": "2026-12-23",
+      "chg_1d": 5.18,
+      "chg_1sem": 5.68,
+      "chg_1mes": -20.64
     },
     "SPREAD": {
       "nombre": "Curva tipos 10Y−13W",
@@ -215,33 +215,33 @@
       "unidad": "%",
       "decimales": 2,
       "chg_unit": "bp",
-      "valor": 2.84,
-      "fecha": "2026-12-18",
+      "valor": 2.87,
+      "fecha": "2026-12-21",
       "chg_1d": null,
-      "chg_1sem": 5.0,
-      "chg_1mes": -4.0
+      "chg_1sem": 9.0,
+      "chg_1mes": 10.0
     },
     "BREAKEVEN": {
       "nombre": "Inflación esperada 10a",
       "unidad": "%",
       "decimales": 2,
       "chg_unit": "bp",
-      "valor": 2.15,
-      "fecha": "2026-12-21",
+      "valor": 2.16,
+      "fecha": "2026-12-22",
       "chg_1d": null,
-      "chg_1sem": 7.0,
-      "chg_1mes": 0.0
+      "chg_1sem": 9.0,
+      "chg_1mes": 1.0
     },
     "M2": {
       "nombre": "M2 EE.UU. (bn $)",
       "unidad": "",
       "decimales": 1,
       "chg_unit": "%",
-      "valor": 23532.8,
-      "fecha": "2026-10-01",
+      "valor": 23623.4,
+      "fecha": "2026-11-01",
       "chg_1d": null,
-      "chg_1sem": 0.51,
-      "chg_1mes": 0.51
+      "chg_1sem": 0.39,
+      "chg_1mes": 0.39
     },
     "FEDBS": {
       "nombre": "Balance Fed (bn $)",
@@ -259,20 +259,20 @@
       "unidad": "%",
       "decimales": 2,
       "chg_unit": "bp",
-      "valor": 3.65,
-      "fecha": "2026-12-18",
+      "valor": 3.57,
+      "fecha": "2026-12-21",
       "chg_1d": null,
-      "chg_1sem": -15.0,
-      "chg_1mes": 18.0
+      "chg_1sem": -28.0,
+      "chg_1mes": -19.0
     },
     "COPPER_STOCK": {
       "nombre": "Inventario cobre LME (t)",
       "unidad": "t",
       "decimales": 0,
       "chg_unit": "%",
-      "valor": 349525,
-      "fecha": "2026-12-22",
-      "chg_1d": 1.27,
+      "valor": 349825,
+      "fecha": "2026-12-23",
+      "chg_1d": 0.09,
       "chg_1sem": null,
       "chg_1mes": null
     },
@@ -282,7 +282,7 @@
       "decimales": 2,
       "chg_unit": "%",
       "valor": 90.13,
-      "fecha": "2026-12-22",
+      "fecha": "2026-12-23",
       "chg_1d": 0.0,
       "chg_1sem": null,
       "chg_1mes": null
