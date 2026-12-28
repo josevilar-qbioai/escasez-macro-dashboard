@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 07:12",
+  "updated": "2026-12-28 07:14",
   "indicadores": {
     "VIX": {
       "nombre": "VIX Volatilidad",
@@ -72,55 +72,55 @@
       "unidad": "",
       "decimales": 4,
       "chg_unit": "%",
-      "valor": 1.0711,
-      "fecha": "2026-12-25",
-      "chg_1d": 0.34,
-      "chg_1sem": -0.19,
-      "chg_1mes": -2.36
+      "valor": 1.068,
+      "fecha": "2026-12-28",
+      "chg_1d": 0.05,
+      "chg_1sem": -0.48,
+      "chg_1mes": -2.64
     },
     "USDIDX": {
       "nombre": "Índice USD (DXY)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 106.06,
-      "fecha": "2026-12-24",
-      "chg_1d": -0.29,
-      "chg_1sem": 0.01,
-      "chg_1mes": 2.17
+      "valor": 106.28,
+      "fecha": "2026-12-28",
+      "chg_1d": 0.21,
+      "chg_1sem": -0.01,
+      "chg_1mes": 2.52
     },
     "GOLD": {
       "nombre": "Oro (USD/oz)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 3646.7,
-      "fecha": "2026-12-24",
-      "chg_1d": 0.78,
-      "chg_1sem": -2.35,
-      "chg_1mes": 2.38
+      "valor": 3617.6,
+      "fecha": "2026-12-28",
+      "chg_1d": -0.8,
+      "chg_1sem": -1.64,
+      "chg_1mes": 2.31
     },
     "OIL": {
       "nombre": "Petróleo WTI (USD/bbl)",
       "unidad": "",
       "decimales": 2,
       "chg_unit": "%",
-      "valor": 80.93,
-      "fecha": "2026-12-24",
-      "chg_1d": -0.44,
-      "chg_1sem": -0.71,
-      "chg_1mes": -1.37
+      "valor": 81.15,
+      "fecha": "2026-12-28",
+      "chg_1d": 0.27,
+      "chg_1sem": -0.12,
+      "chg_1mes": -3.02
     },
     "COPPER": {
       "nombre": "Cobre (USD/lb)",
       "unidad": "",
       "decimales": 4,
       "chg_unit": "%",
-      "valor": 5.455,
-      "fecha": "2026-12-24",
-      "chg_1d": 0.81,
-      "chg_1sem": 0.8,
-      "chg_1mes": 1.72
+      "valor": 5.4805,
+      "fecha": "2026-12-28",
+      "chg_1d": 0.47,
+      "chg_1sem": 1.81,
+      "chg_1mes": 2.78
     },
     "URANIUM": {
       "nombre": "Uranio · Cameco (USD)",
@@ -138,11 +138,11 @@
       "unidad": "",
       "decimales": 3,
       "chg_unit": "%",
-      "valor": 3.444,
-      "fecha": "2026-12-24",
-      "chg_1d": -2.79,
-      "chg_1sem": -4.52,
-      "chg_1mes": 3.64
+      "valor": 2.944,
+      "fecha": "2026-12-28",
+      "chg_1d": -14.52,
+      "chg_1sem": -17.56,
+      "chg_1mes": -9.94
     },
     "XLU": {
       "nombre": "Utilities EEUU (XLU)",
@@ -193,11 +193,11 @@
       "unidad": "",
       "decimales": 0,
       "chg_unit": "%",
-      "valor": 49747.58,
-      "fecha": "2026-12-25",
-      "chg_1d": 5.85,
-      "chg_1sem": 5.74,
-      "chg_1mes": -5.71
+      "valor": 47955.64,
+      "fecha": "2026-12-28",
+      "chg_1d": -2.6,
+      "chg_1sem": 2.04,
+      "chg_1mes": 1.16
     },
     "SPREAD": {
       "nombre": "Curva tipos 10Y−13W",
@@ -271,7 +271,7 @@
       "decimales": 0,
       "chg_unit": "%",
       "valor": 349800,
-      "fecha": "2026-12-25",
+      "fecha": "2026-12-28",
       "chg_1d": -0.01,
       "chg_1sem": null,
       "chg_1mes": null
@@ -282,7 +282,7 @@
       "decimales": 2,
       "chg_unit": "%",
       "valor": 89.63,
-      "fecha": "2026-12-25",
+      "fecha": "2026-12-28",
       "chg_1d": -0.55,
       "chg_1sem": null,
       "chg_1mes": null
