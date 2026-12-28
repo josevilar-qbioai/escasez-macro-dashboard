@@ -5,6 +5,7 @@ Sin dependencias externas. Lee historico/macro_snapshot.json.
 Uso: python3 scripts/generate_dashboard.py
 """
 import json, math, os, sys
+import datetime as _dt
 from datetime import datetime
 from pathlib import Path
 
@@ -97,6 +98,109 @@ else:
     corr_icon, corr_label, corr_col, corr_msg = (
         "●", "CONTRACCIÓN", "#ff6b5a",
         "Modo defensivo — esperar estabilización")
+
+# ── Frescura del dato y fuentes que no respondieron ──────────────────────────
+# El flujo de GitHub Actions lleva continue-on-error: si una fuente falla, el
+# dashboard se publicaba igual, con datos viejos y sin avisar. Esto lo marca.
+FUENTES_ESPERADAS = {
+    "Yahoo Finance":      ["SOX", "COPPER", "NASDAQ", "ROBO", "QTUM", "BTC",
+                           "URANIUM", "XLU", "GOLD", "VIX"],
+    "FRED":               ["FEDBS", "HYSPREAD", "M2", "BREAKEVEN", "REAL10Y"],
+    "LME / Westmetall":   ["COPPER_STOCK"],
+    "Yellowcake":         ["URANIUM_SPOT"],
+}
+fuentes_caidas = []
+for _fuente, _claves in FUENTES_ESPERADAS.items():
+    _presentes = [k for k in _claves if ind.get(k, {}).get("valor") is not None]
+    if not _presentes:
+        fuentes_caidas.append(_fuente)
+    elif len(_presentes) < len(_claves):
+        _faltan = [k for k in _claves if k not in _presentes]
+        fuentes_caidas.append(f"{_fuente} (faltan {', '.join(_faltan)})")
+
+_fechas = [v.get("fecha") for v in ind.values() if v.get("fecha")]
+fecha_dato = max(_fechas) if _fechas else None
+dias_dato = None
+if fecha_dato:
+    try:
+        dias_dato = (_dt.date.today()
+                     - _dt.date.fromisoformat(fecha_dato)).days
+    except ValueError:
+        pass
+
+edad_txt = f" · hace {dias_dato} d" if (dias_dato or 0) > 1 else ""
+
+avisos = []
+if dias_dato is not None and dias_dato > 4:
+    avisos.append(f"El dato más reciente es del <b>{fecha_dato}</b>, hace "
+                  f"<b>{dias_dato} días</b>. El flujo diario puede estar parado: "
+                  f"GitHub desactiva las tareas programadas tras 60 días sin "
+                  f"actividad en el repositorio.")
+if fuentes_caidas:
+    avisos.append("No respondieron: <b>" + " · ".join(fuentes_caidas) + "</b>. "
+                  "Las señales que dependen de esas fuentes no son fiables hoy.")
+
+if avisos:
+    aviso_html = ('<div class="card" style="border-color:#ffcf6b;background:#241f0e">'
+                  '<div style="color:#ffcf6b;font-size:.72rem;letter-spacing:.12em;'
+                  'text-transform:uppercase;margin-bottom:8px">Aviso de datos</div>'
+                  + "".join(f'<p style="margin:0 0 6px;font-size:.88rem;'
+                            f'color:#e8dfc0">{a}</p>' for a in avisos)
+                  + '</div>')
+else:
+    aviso_html = ""
+
+# ── Serie histórica acumulada ────────────────────────────────────────────────
+# macro_snapshot.json solo guarda la foto del día: cada ejecución pisa la
+# anterior. Sin serie no se puede medir si el Score anticipa nada, ni fechar los
+# estados del detector, ni calibrar K y t0. Aquí se acumula una fila por FECHA
+# DE DATO (no por ejecución); si el mismo día se vuelve a correr, se reemplaza.
+SERIE = ROOT / "historico" / "serie.jsonl"
+
+def guardar_serie():
+    if not fecha_dato:
+        print("AVISO  sin fecha de dato: no se añade fila a la serie")
+        return
+    fila = {
+        "fecha_dato": fecha_dato,
+        "actualizado": updated,
+        "score_n": score_n,
+        "score_pct": round(score_pct, 2),
+        "estado_detector": corr_label,
+        "sox_up": bool(sox_up),
+        "cobre_up": bool(cop_up),
+        "senales": {
+            "sox": bool(sox_up), "nasdaq": bool(nas_ok), "robo": bool(robo_ok),
+            "qtum": bool(qtum_ok), "btc_mom": bool(btc_mom),
+            "btc_beat": bool(btc_beat), "uranio": bool(ur_ok),
+            "xlu": bool(xlu_ok), "cobre": bool(cop_up), "oro": bool(gold_ok),
+            "spread": bool(spr_ok), "vix": bool(vix_ok),
+        },
+        "valores":  {k: v.get("valor")    for k, v in ind.items()},
+        "chg_1mes": {k: v.get("chg_1mes") for k, v in ind.items()},
+        "fuentes_caidas": fuentes_caidas,
+    }
+    filas = []
+    if SERIE.exists():
+        for linea in SERIE.read_text(encoding="utf-8").splitlines():
+            linea = linea.strip()
+            if not linea:
+                continue
+            try:
+                anterior = json.loads(linea)
+            except json.JSONDecodeError:
+                continue
+            if anterior.get("fecha_dato") != fecha_dato:
+                filas.append(anterior)
+    filas.append(fila)
+    filas.sort(key=lambda f: f.get("fecha_dato") or "")
+    SERIE.parent.mkdir(parents=True, exist_ok=True)
+    with open(SERIE, "w", encoding="utf-8") as f:
+        for fl in filas:
+            f.write(json.dumps(fl, ensure_ascii=False) + "\n")
+    print(f"OK  serie: {len(filas)} filas  ->  {SERIE}")
+
+guardar_serie()
 
 bar_pct = int(score_pct)
 
@@ -431,9 +535,11 @@ html = f"""<!DOCTYPE html>
       <span class="tag" style="background:{score_col}22;color:{score_col};border:1px solid {score_col}44">
         {score_label}
       </span>
-      <p class="upd" style="margin-top:6px">Datos: {updated}</p>
+      <p class="upd" style="margin-top:6px">Datos: {updated}{edad_txt}</p>
     </div>
   </div>
+
+  {aviso_html}
 
   <!-- Score y correlación SOX/Cobre -->
   <div class="card">

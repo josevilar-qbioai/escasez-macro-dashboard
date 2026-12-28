@@ -67,6 +67,19 @@ Where `Φ_L(t)` is the logistic technology-adoption function that captures the n
 
 ---
 
+## Historical series
+
+`historico/macro_snapshot.json` only holds the current snapshot: every run overwrites the previous one. So the generator also appends one row per day to **`historico/serie.jsonl`** (one JSON line per data date, not per run; if the same day is run again, the row is replaced).
+
+Each row carries the data date, the Score, the SOX/Copper detector state, the 12 signals, each indicator's value and monthly change, and which sources failed to respond. That is what backtesting the score, dating the detector states and calibrating K and t₀ require.
+
+## Data warnings
+
+The workflow uses `continue-on-error`, so a failing source does not break the run. To keep that from going unnoticed, the dashboard shows the age of the data next to its date and, where relevant, a warning:
+
+- **Data older than 4 days** — the daily workflow is probably stopped. GitHub disables scheduled jobs after 60 days without repository activity.
+- **Sources that did not respond** — Yahoo Finance, FRED, LME/Westmetall or Yellowcake, with the missing keys. Signals that depend on those sources are not reliable that day.
+
 ## Updates
 
 The dashboard is regenerated automatically on every push via GitHub Actions. Macro data is downloaded from Yahoo Finance.

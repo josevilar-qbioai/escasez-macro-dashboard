@@ -67,6 +67,23 @@ Donde `Φ_L(t)` es la función logística de adopción tecnológica que captura 
 
 ---
 
+## Serie histórica
+
+`historico/macro_snapshot.json` guarda solo la foto del día: cada ejecución pisa la anterior. Para poder medir algo, el generador acumula además una fila por día en **`historico/serie.jsonl`** (una línea JSON por fecha de dato, no por ejecución; si el mismo día se vuelve a correr, la fila se reemplaza).
+
+Cada fila lleva la fecha del dato, el Score, el estado del detector SOX/Cobre, las 12 señales, el valor y la variación mensual de cada indicador, y qué fuentes no respondieron. Es lo que hace falta para el backtesting del score, para fechar los estados del detector y para calibrar K y t₀.
+
+```bash
+python3 -c "import json; [print(json.loads(l)['fecha_dato'], json.loads(l)['score_pct']) for l in open('historico/serie.jsonl')]"
+```
+
+## Avisos de datos
+
+El flujo lleva `continue-on-error`, así que una fuente caída no rompe la ejecución. Para que eso no pase inadvertido, el dashboard muestra la antigüedad del dato junto a la fecha y, cuando procede, un aviso:
+
+- **Dato con más de 4 días** — probable parada del flujo diario. GitHub desactiva las tareas programadas tras 60 días sin actividad en el repositorio.
+- **Fuentes que no respondieron** — Yahoo Finance, FRED, LME/Westmetall o Yellowcake, con las claves que faltan. Las señales que dependen de esas fuentes no son fiables ese día.
+
 ## Actualización
 
 El dashboard se regenera automáticamente con cada push mediante GitHub Actions. Los datos macro se descargan de Yahoo Finance.
