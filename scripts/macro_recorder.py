@@ -63,6 +63,13 @@ FRED_SERIES = [
     ("M2SL",         "M2",        "M2 EE.UU. (bn $)",        "",  1, "pct", 1),
     ("WALCL",        "FEDBS",     "Balance Fed (bn $)",      "",  0, "pct", 0.001),
     ("BAMLH0A0HYM2", "HYSPREAD",  "Spread High Yield",       "%", 2, "bp",  1),
+
+    # Desplazamiento del trabajo cognitivo hacia capital energetico.
+    # Si la inteligencia se abarata mientras la electricidad sube en produccion
+    # y en precio, el desplazamiento aparece aqui. Mensuales y con retardo.
+    ("IPUTIL",         "ELECPROD",  "Produccion electrica (IP utilities)", "", 1, "pct", 1),
+    ("APU000072610",   "ELECPRICE", "Precio del kWh EE.UU. (USD)",         "", 3, "pct", 1),
+    ("WPU3811",        "COMPUTEPPI","Precio del procesamiento de datos (PPI)", "", 1, "pct", 1),
 ]
 
 
@@ -154,7 +161,7 @@ def fetch_macro_data() -> dict:
     for yf_ticker, key, nombre, unidad, decimales in MACRO_TICKERS:
         try:
             t   = yf.Ticker(yf_ticker)
-            df  = t.history(period="35d", auto_adjust=True)
+            df  = t.history(period="400d", auto_adjust=True)
 
             if df.empty or len(df) < 2:
                 print(f"  ⚠  {key} ({yf_ticker}): sin datos")
@@ -170,6 +177,7 @@ def fetch_macro_data() -> dict:
             val_ayer  = round(float(closes[-2]), max(decimales, 2)) if len(closes) >= 2  else None
             val_1sem  = round(float(closes[-6]), max(decimales, 2)) if len(closes) >= 6  else None
             val_1mes  = round(float(closes[-22]), max(decimales, 2)) if len(closes) >= 22 else None
+            val_12m   = round(float(closes[-253]), max(decimales, 2)) if len(closes) >= 253 else None
 
             # Variaciones
             if unidad == "%":
@@ -177,11 +185,13 @@ def fetch_macro_data() -> dict:
                 chg_1d   = bp_change(val_hoy, val_ayer)
                 chg_1sem = bp_change(val_hoy, val_1sem)
                 chg_1mes = bp_change(val_hoy, val_1mes)
+                chg_12m  = bp_change(val_hoy, val_12m)
                 chg_unit = "bp"
             else:
                 chg_1d   = pct_change(val_hoy, val_ayer)
                 chg_1sem = pct_change(val_hoy, val_1sem)
                 chg_1mes = pct_change(val_hoy, val_1mes)
+                chg_12m  = pct_change(val_hoy, val_12m)
                 chg_unit = "%"
 
             result["indicadores"][key] = {
@@ -194,6 +204,7 @@ def fetch_macro_data() -> dict:
                 "chg_1d":    chg_1d,
                 "chg_1sem":  chg_1sem,
                 "chg_1mes":  chg_1mes,
+                "chg_12m":   chg_12m,
             }
 
             flecha = "↑" if (chg_1d or 0) >= 0 else "↓"

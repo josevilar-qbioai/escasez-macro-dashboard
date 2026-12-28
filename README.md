@@ -67,6 +67,26 @@ Where `Φ_L(t)` is the logistic technology-adoption function that captures the n
 
 ---
 
+## Model parameters
+
+The dashboard said whether the environment was favourable; it did not say what the data imply for the model's parameters. The **Model parameters** card compares the **implied r** (the SOX 12-month change divided by 100, as in the paper) with each scenario's r, and shows the detector state with how many observations it has held, the assumed t₀ and the series coverage.
+
+γ and K are not measured there: γ is calibrated from model release cadence and K is a scenario.
+
+## Shift towards energy capital
+
+Three new monthly FRED series:
+
+| Key | FRED series | What it measures |
+|-----|-------------|------------------|
+| `ELECPROD` | `IPUTIL` | Industrial production of electric and gas utilities |
+| `ELECPRICE` | `APU000072610` | Average US price per kWh |
+| `COMPUTEPPI` | `WPU3811` | Data processing price (PPI) |
+
+If cognitive work gets cheaper while electricity rises in output and in price, the shift shows up there. These are US, monthly and lag by weeks: they show direction, not timing.
+
+The recorder also stores the **12-month change** for every market indicator (it previously downloaded only 35 days of history).
+
 ## Historical series
 
 `historico/macro_snapshot.json` only holds the current snapshot: every run overwrites the previous one. So the generator also appends one row per day to **`historico/serie.jsonl`** (one JSON line per data date, not per run; if the same day is run again, the row is replaced).

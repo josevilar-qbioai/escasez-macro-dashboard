@@ -67,6 +67,26 @@ Donde `Φ_L(t)` es la función logística de adopción tecnológica que captura 
 
 ---
 
+## Parámetros del modelo
+
+El dashboard decía si el entorno es favorable; no decía qué valores implican los datos para los parámetros del modelo. La tarjeta **Parámetros del modelo** compara el **r implícito** (variación a 12 meses del SOX dividida entre 100, como en el paper) con el r de cada escenario, y muestra el estado del detector con cuántas observaciones lleva en él, el t₀ asumido y la cobertura de la serie.
+
+γ y K no se miden ahí: γ se calibra con la cadencia de versiones de modelos y K es un escenario.
+
+## Desplazamiento hacia capital energético
+
+Tres series mensuales de FRED, nuevas:
+
+| Clave | Serie FRED | Qué mide |
+|-------|------------|----------|
+| `ELECPROD` | `IPUTIL` | Producción industrial de utilities eléctricas y de gas |
+| `ELECPRICE` | `APU000072610` | Precio medio del kWh en EE.UU. |
+| `COMPUTEPPI` | `WPU3811` | Precio del procesamiento de datos (PPI) |
+
+Si el trabajo cognitivo se abarata mientras la electricidad sube en producción y en precio, el desplazamiento aparece ahí. Son series de EE.UU., mensuales y con retardo de semanas: sirven para ver la dirección, no para fechar nada.
+
+El grabador guarda además la **variación a 12 meses** de todos los indicadores de mercado (antes solo descargaba 35 días de histórico).
+
 ## Serie histórica
 
 `historico/macro_snapshot.json` guarda solo la foto del día: cada ejecución pisa la anterior. Para poder medir algo, el generador acumula además una fila por día en **`historico/serie.jsonl`** (una línea JSON por fecha de dato, no por ejecución; si el mismo día se vuelve a correr, la fila se reemplaza).

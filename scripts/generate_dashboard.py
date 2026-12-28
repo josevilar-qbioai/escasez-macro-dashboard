@@ -199,8 +199,9 @@ def guardar_serie():
         for fl in filas:
             f.write(json.dumps(fl, ensure_ascii=False) + "\n")
     print(f"OK  serie: {len(filas)} filas  ->  {SERIE}")
+    return filas
 
-guardar_serie()
+serie_filas = guardar_serie() or []
 
 bar_pct = int(score_pct)
 
@@ -309,6 +310,85 @@ def tesis_params_html():
     return rows
 
 tesis_params_rows = tesis_params_html()
+
+# ── Panel de parametros del modelo ───────────────────────────────────────────
+# El dashboard decia si el entorno es favorable, no que valores implican los
+# datos para los parametros del modelo. Esto es lo segundo.
+_sox_12m = ind.get("SOX", {}).get("chg_12m")
+r_implicito = (_sox_12m / 100.0) if _sox_12m is not None else None
+
+# Dias en el estado actual del detector, contando filas consecutivas al final
+dias_estado = None
+if serie_filas:
+    _n = 0
+    for _f in reversed(serie_filas):
+        if _f.get("estado_detector") == corr_label:
+            _n += 1
+        else:
+            break
+    dias_estado = _n
+
+_cob = ""
+if serie_filas:
+    _cob = f"{len(serie_filas)} obs · desde {serie_filas[0].get('fecha_dato','?')}"
+else:
+    _cob = "sin histórico todavía"
+
+def _kv(label, valor, nota=""):
+    return (f'<div style="display:flex;justify-content:space-between;gap:12px;'
+            f'padding:7px 0;border-bottom:1px solid var(--border)">'
+            f'<span style="color:var(--muted)">{label}</span>'
+            f'<span style="text-align:right"><b>{valor}</b>'
+            + (f'<br><span style="color:var(--faint);font-size:.76rem">{nota}</span>' if nota else '')
+            + '</span></div>')
+
+_r_txt  = f"{r_implicito:.0%}" if r_implicito is not None else "—"
+_r_nota = ("SOX 12m / 100 · escenarios: "
+           + " · ".join(f"{n} {sc['r']:.0%}" for n, sc in TESIS_SCEN.items())) if r_implicito is not None \
+          else "falta la variación a 12 meses del SOX"
+
+params_card = f"""
+  <div class="card">
+    <h2>Parámetros del modelo</h2>
+    {_kv("r implícito (ecosistema IA)", _r_txt, _r_nota)}
+    {_kv("Estado del detector", corr_label,
+         (f"{dias_estado} obs. consecutivas en este estado" if dias_estado else "serie recién iniciada"))}
+    {_kv("t₀ asumido", f"{2026 + TESIS_T0}", "el detector marca el t₀ empírico al entrar en Divergencia")}
+    {_kv("Cobertura de la serie", _cob, "historico/serie.jsonl · una fila por fecha de dato")}
+    <p style="color:var(--faint);font-size:.78rem;margin-top:10px">
+      γ y K no se miden aquí: γ se calibra con la cadencia de versiones de modelos y K es un
+      escenario. Lo que esta tarjeta compara es el r observado frente al r supuesto.</p>
+  </div>"""
+
+# ── Desplazamiento hacia capital energetico ──────────────────────────────────
+_ener = [("ELECPROD",  "Producción eléctrica EE.UU.", 1, ""),
+         ("ELECPRICE", "Precio del kWh",              3, " $"),
+         ("COMPUTEPPI","Precio del procesamiento de datos", 1, "")]
+_filas_ener = ""
+for _k, _lab, _dec, _u in _ener:
+    _v = ind.get(_k, {})
+    if _v.get("valor") is None:
+        _filas_ener += _kv(_lab, "—", "aún sin dato")
+        continue
+    _c12 = _v.get("chg_12m")
+    _c1m = _v.get("chg_1mes")
+    _nota = " · ".join(x for x in (
+        (f"12m {_c12:+.1f}%" if _c12 is not None else ""),
+        (f"1m {_c1m:+.1f}%" if _c1m is not None else ""),
+        _v.get("fecha", "")) if x)
+    _filas_ener += _kv(_lab, f"{_v['valor']:,.{_dec}f}{_u}", _nota)
+
+energia_card = f"""
+  <div class="card">
+    <h2>Desplazamiento hacia capital energético</h2>
+    {_filas_ener}
+    <p style="color:var(--faint);font-size:.78rem;margin-top:10px">
+      Si el trabajo cognitivo se abarata mientras la electricidad sube en producción y en precio,
+      el desplazamiento aparece aquí. Series mensuales de FRED, con retardo de semanas, y solo de
+      EE.UU.: sirven para ver la dirección, no para fechar nada.</p>
+  </div>"""
+
+
 
 # ── SVG helpers ───────────────────────────────────────────────────────────────
 def svg_bar_chart(data, w=640, h=160):
@@ -625,6 +705,10 @@ html = f"""<!DOCTYPE html>
     <h2 style="color:#8b909a">CONTEXTO DE MERCADO</h2>
     {ctx_html}
   </div>
+
+  {params_card}
+
+  {energia_card}
 
   <!-- Tesis: proyección logística -->
   <div class="card">
