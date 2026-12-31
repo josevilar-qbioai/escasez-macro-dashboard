@@ -31,15 +31,21 @@ def gv(k):
     v = ind.get(k, {})
     return v.get("valor"), v.get("chg_1mes"), v.get("nombre", k)
 
+def num_es(v, dec=2):
+    """9491.35 -> 9.491,35. Punto para los miles y coma para los decimales. Antes se
+    cambiaba la coma por punto y quedaban dos puntos: 9.491.35."""
+    return f"{v:,.{dec}f}".replace(",", "\x00").replace(".", ",").replace("\x00", ".")
+
+
 def fval(v, dec=2, unit=""):
     if v is None: return "—"
-    return f"{v:,.{dec}f}{unit}".replace(",", ".")
+    return f"{num_es(v, dec)}{unit}"
 
 def fchg(c, unit="%"):
     if c is None: return '<span style="color:#888">—</span>'
     col = "#6cc08a" if c >= 0 else "#d96a5e"
     sign = "+" if c >= 0 else ""
-    return f'<span style="color:{col}">{sign}{c:.1f}{unit}</span>'
+    return f'<span style="color:{col}">{sign}{num_es(abs(c), 1) if c >= 0 else "−" + num_es(abs(c), 1)}{unit}</span>'
 
 
 # ── Motor de disparo por desviación ───────────────────────────────────────────
@@ -533,10 +539,10 @@ def tesis_table_html():
         row = f'<tr{bold}><td style="padding:4px 10px;color:#8b909a">{yr}</td>'
         for name, sc in TESIS_SCEN.items():
             v = tesis_data[name][t]
-            vs = f"€{v:,.0f}".replace(",", ".")
+            vs = f"€{num_es(v, 0)}"
             mult = v / TESIS_CAPITAL
             row += (f'<td style="padding:4px 10px;text-align:right;color:{sc["col"]}">'
-                    f'{vs} <span style="color:#8b909a;font-size:.8em">×{mult:.1f}</span></td>')
+                    f'{vs} <span style="color:#8b909a;font-size:.8em">×{num_es(mult, 1)}</span></td>')
         rows += row + "</tr>\n"
     return rows
 
@@ -551,10 +557,10 @@ def tesis_params_html():
         rows += (f'<tr>'
                  f'<td style="padding:6px 10px;color:{sc["col"]};font-weight:700">{name}</td>'
                  f'<td style="padding:6px 10px;text-align:right;color:#6cc08a">{sc["r"]:.0%}</td>'
-                 f'<td style="padding:6px 10px;text-align:right;color:#6cc08a">{sc["K"]:.1f}</td>'
-                 f'<td style="padding:6px 10px;text-align:right;color:#6cc08a">{sc["gamma"]:.2f}</td>'
-                 f'<td style="padding:6px 10px;text-align:right;color:{sc["col"]}">€{f5:,.0f}</td>'
-                 f'<td style="padding:6px 10px;text-align:right;color:{sc["col"]}">€{f10:,.0f}</td>'
+                 f'<td style="padding:6px 10px;text-align:right;color:#6cc08a">{num_es(sc["K"], 1)}</td>'
+                 f'<td style="padding:6px 10px;text-align:right;color:#6cc08a">{num_es(sc["gamma"], 2)}</td>'
+                 f'<td style="padding:6px 10px;text-align:right;color:{sc["col"]}">€{num_es(f5, 0)}</td>'
+                 f'<td style="padding:6px 10px;text-align:right;color:{sc["col"]}">€{num_es(f10, 0)}</td>'
                  f'</tr>\n')
     return rows
 
@@ -622,10 +628,10 @@ for _k, _lab, _dec, _u in _ener:
     _c12 = _v.get("chg_12m")
     _c1m = _v.get("chg_1mes")
     _nota = " · ".join(x for x in (
-        (f"12m {_c12:+.1f}%" if _c12 is not None else ""),
-        (f"1m {_c1m:+.1f}%" if _c1m is not None else ""),
+        (f"12m {'+' if _c12 >= 0 else '−'}{num_es(abs(_c12), 1)} %" if _c12 is not None else ""),
+        (f"1m {'+' if _c1m >= 0 else '−'}{num_es(abs(_c1m), 1)} %" if _c1m is not None else ""),
         _v.get("fecha", "")) if x)
-    _filas_ener += _kv(_lab, f"{_v['valor']:,.{_dec}f}{_u}", _nota)
+    _filas_ener += _kv(_lab, f"{num_es(_v['valor'], _dec)}{_u}", _nota)
 
 energia_card = f"""
   <div class="card">
@@ -669,7 +675,7 @@ def svg_bar_chart(data, w=640, h=160):
         val_y = y - 4 if v >= 0 else y + bar_h + 10
         bars.append(
             f'<text x="{x+bw2/2:.1f}" y="{val_y:.1f}" text-anchor="middle" '
-            f'font-size="9" fill="{col}">{sign}{v:.1f}%</text>')
+            f'font-size="9" fill="{col}">{sign}{num_es(abs(v), 1)}%</text>')
 
     # Zero line
     bars.append(
@@ -711,18 +717,42 @@ COLOR_PILAR = {"AUTOREPLICACIÓN IA": "#d98a5e", "ESCASEZ DIGITAL": "#d9a85e",
 PUNTO = {"activa": "#6cc08a", "no_activa": "#d96a5e", "gris": "#5c626c", "sin_dato": "#5c626c"}
 
 
+ESTADO_TXT = {"activa": "activa", "no_activa": "no", "gris": "atrasado", "sin_dato": "sin dato"}
+
+
+def esc_attr(s):
+    return (s or "").replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+
+
 def fila_senal(s):
     col = PUNTO[s["estado"]]
-    opaco = ' style="opacity:.45"' if s["estado"] in ("gris", "sin_dato") else ""
+    opaco = ' style="opacity:.5"' if s["estado"] in ("gris", "sin_dato") else ""
     val = fval(s["valor"], s["dec"], s["unidad"])
+
+    # Interanual y desviación, cada uno en su columna y con su signo.
+    if s["r12"] is not None:
+        c_r12 = "#6cc08a" if s["r12"] >= 0 else "#d96a5e"
+        r12_s = f'<span style="color:{c_r12}">{"+" if s["r12"] >= 0 else "−"}{num_es(abs(s["r12"]*100), 1)} %</span>'
+    else:
+        r12_s = '<span style="color:#5c626c">—</span>'
+    if s["z"] is not None:
+        fuerte = abs(s["z"]) >= Z_UMBRAL
+        z_s = (f'<span style="color:{"#d98a5e" if fuerte else "#8b909a"};'
+               f'font-weight:{700 if fuerte else 400}">{"+" if s["z"] >= 0 else "−"}{num_es(abs(s["z"]), 2)}σ</span>')
+    elif s["modo"] == "umbral":
+        z_s = f'<span style="color:#8b909a">{s["regla"]}</span>'
+    else:
+        z_s = '<span style="color:#5c626c">—</span>'
+
     return f"""
-        <tr{opaco}>
-          <td style="padding:6px 10px;color:#ccc">{s['etiqueta']}
-              <div style="color:#5c626c;font-size:.75em">{EVID_TXT.get(s['evidencia'], '')} · {s['fecha'] or '—'}</div></td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">{val}</td>
-          <td style="padding:6px 10px;color:#8b909a;text-align:right;font-size:.85em">{s['detalle']}</td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">{s['regla']}</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:{col};vertical-align:middle"></span></td>
+        <tr{opaco} title="{esc_attr(s['detalle'])}">
+          <td style="padding:7px 10px;color:#e7e8ea">{s['etiqueta']}
+              <div style="color:#5c626c;font-size:.72em">{s['evidencia']} · {s['fecha'] or '—'}</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">{val}</td>
+          <td style="padding:7px 10px;text-align:right">{r12_s}</td>
+          <td style="padding:7px 10px;text-align:right">{z_s}</td>
+          <td style="padding:7px 10px;text-align:right;color:{col};font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:{col};vertical-align:middle;margin-right:5px"></span>{ESTADO_TXT[s['estado']]}</td>
         </tr>"""
 
 
@@ -941,14 +971,18 @@ html = f"""<!DOCTYPE html>
         <tr style="border-bottom:1px solid #262a31">
           <th style="padding:6px 10px;text-align:left;color:#8b909a;font-weight:500;font-size:.8em">SEÑAL</th>
           <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">VALOR</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">LECTURA</th>
-          <th style="padding:6px 10px;color:#8b909a;font-weight:500;font-size:.8em">REGLA DE DISPARO</th>
-          <th style="padding:6px 10px;text-align:center;color:#8b909a;font-weight:500;font-size:.8em"></th>
+          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">INTERANUAL</th>
+          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">DESVIACIÓN</th>
+          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">ESTADO</th>
         </tr>
       </thead>
       <tbody>{signals_html}</tbody>
     </table>
     </div>
+    <p style="color:#5c626c;font-size:.75rem;margin-top:10px">Interanual: variación a doce meses.
+      Desviación: a cuántas σ está ese interanual de su media de diez años; en naranja cuando llega
+      a 1,5σ. En las dos señales de resiliencia la variable es el nivel, no el retorno, y en esa
+      columna va su umbral. M es dato medido y D derivado; la fecha es la del dato, no la de hoy.</p>
   </div>
 
   <!-- Régimen macro (FRED) -->
@@ -979,7 +1013,7 @@ html = f"""<!DOCTYPE html>
     <p style="color:#8b909a;font-size:.8rem;margin-bottom:16px">
       Φ_L(t) = 1 + K / (1 + e<sup>−γ·(t−t₀)</sup>) &nbsp;·&nbsp;
       t₀ = {TESIS_T0} (año {2026 + TESIS_T0}) &nbsp;·&nbsp;
-      Inversión ejemplo: €{TESIS_CAPITAL:,}
+      Inversión ejemplo: €{num_es(TESIS_CAPITAL, 0)}
     </p>
 
     <!-- Leyenda -->
