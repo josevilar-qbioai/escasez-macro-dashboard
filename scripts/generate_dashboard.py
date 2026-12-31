@@ -361,7 +361,7 @@ params_card = f"""
   </div>"""
 
 # ── Desplazamiento hacia capital energetico ──────────────────────────────────
-_ener = [("ELECPROD",  "Producción eléctrica EE.UU.", 1, ""),
+_ener = [("ELECPROD",  "Utilities eléctricas y de gas", 1, ""),
          ("ELECPRICE", "Precio del kWh",              3, " $"),
          ("COMPUTEPPI","Precio del procesamiento de datos", 1, "")]
 _filas_ener = ""

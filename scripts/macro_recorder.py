@@ -67,7 +67,7 @@ FRED_SERIES = [
     # Desplazamiento del trabajo cognitivo hacia capital energetico.
     # Si la inteligencia se abarata mientras la electricidad sube en produccion
     # y en precio, el desplazamiento aparece aqui. Mensuales y con retardo.
-    ("IPUTIL",         "ELECPROD",  "Produccion electrica (IP utilities)", "", 1, "pct", 1),
+    ("IPUTIL",         "ELECPROD",  "Utilities electricas y de gas (IPUTIL)", "", 1, "pct", 1),
     ("APU000072610",   "ELECPRICE", "Precio del kWh EE.UU. (USD)",         "", 3, "pct", 1),
     ("WPU3811",        "COMPUTEPPI","Precio del procesamiento de datos (PPI)", "", 1, "pct", 1),
 ]
