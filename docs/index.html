@@ -14,16 +14,12 @@
     --text:#e7e8ea; --muted:#8b909a; --faint:#5c626c; --accent:#d98a5e;
   }
   html,body{background:#0d0e11}
+  /* Se quitan tres restos del tema verde de terminal: el halo del texto, que
+     emborronaba cada letra; las lineas de barrido sobre toda la pagina; y el
+     parpadeo del cuerpo. El fondo oscuro se queda. */
   body{background:#0d0e11;
     color:var(--text);font-family:"IBM Plex Mono",ui-monospace,monospace;min-height:100vh;
-    text-shadow:0 0 4px rgba(57,255,136,.5),0 0 12px rgba(57,255,136,.22);
-    -webkit-font-smoothing:antialiased;animation:flick 7s infinite steps(60)}
-  @keyframes flick{0%,96%,100%{opacity:1}97%{opacity:.94}98%{opacity:.99}}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px);
-    mix-blend-mode:multiply}
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;
-    background:none}
+    -webkit-font-smoothing:antialiased}
   .num,.val,.kpi .val,table td,table th{font-variant-numeric:tabular-nums}
   .wrap{max-width:920px;margin:0 auto;padding:30px 18px 56px;position:relative;z-index:1}
   h1{font-family:"Space Grotesk",system-ui,sans-serif;font-size:2.5rem;font-weight:400;letter-spacing:1px;color:var(--accent);line-height:.95}
@@ -55,7 +51,7 @@
     </div>
     <div style="text-align:right">
       <span class="tag" style="background:#d96a5e22;color:#d96a5e;border:1px solid #d96a5e44">
-        TESIS DÉBIL
+        POCAS SEÑALES ACTIVAS
       </span>
       <p class="upd" style="margin-top:6px">Datos: 2026-12-31 07:11</p>
     </div>
@@ -66,21 +62,23 @@
   <!-- Score y correlación SOX/Cobre -->
   <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-      <h2 style="margin:0;color:#d98a5e">⚡ SCORE ESCASEZ</h2>
-      <span style="font-size:1.5rem;font-weight:700;color:#d96a5e">33%
-        <span style="font-size:.9rem;color:#8b909a">(4/12)</span>
-      </span>
+      <h2 style="margin:0;color:#d98a5e">⚡ SEÑALES ACTIVAS</h2>
+      <span style="font-size:1.5rem;font-weight:700;color:#d96a5e">2 activas / 12 con dato reciente</span>
     </div>
     <div class="bar-bg">
-      <div class="bar-fg" style="width:33%;background:#d96a5e"></div>
+      <div class="bar-fg" style="width:16%;background:#d96a5e"></div>
     </div>
+    <p style="color:#8b909a;font-size:.8rem;margin-top:8px">todas las señales con dato reciente. Una señal se enciende si
+      se aparta 1,5σ o más de su media de diez años, o si su interanual va en la dirección de la tesis
+      en dos lecturas seguidas. Para un precio la variable es el retorno a doce meses, no el nivel.</p>
+    <p style="color:#5c626c;font-size:.78rem;margin-top:6px">Con las reglas anteriores, que se encendían con una subida del 2 o el 3 % en un mes, la lectura de hoy sería 33 % (4/12). Se sigue guardando en la serie para poder comparar, pero no se muestra como titular: un mes bueno no es una tendencia.</p>
     <div style="margin-top:16px;padding:14px;background:#020703;border-radius:8px;border-left:3px solid #d9a85e">
       <div style="font-size:1rem;font-weight:700;color:#d9a85e">
         ● CORRELACIÓN SOX/COBRE — ESCASEZ FÍSICA
       </div>
       <div style="color:#8b909a;font-size:.85rem;margin-top:6px">Metales fuertes — esperar confirmación de rebote en SOX</div>
       <div style="color:#8b909a;font-size:.8rem;margin-top:8px">
-        SOX 9.491.35 (<span style="color:#6cc08a">+0.6%</span>/1M) &nbsp;·&nbsp; Cobre 6.313$ (<span style="color:#6cc08a">+14.7%</span>/1M)
+        SOX 9.491,35 (<span style="color:#6cc08a">+0,6%</span>/1M) &nbsp;·&nbsp; Cobre 6,313$ (<span style="color:#6cc08a">+14,7%</span>/1M)
       </div>
     </div>
   </div>
@@ -90,20 +88,20 @@
     <div class="card kpi">
       <div class="val" style="color:#d98a5e">9.491</div>
       <div class="lbl">SOX Semiconductores</div>
-      <div style="margin-top:6px"><span style="color:#6cc08a">+0.6%</span> en 1 mes</div>
+      <div style="margin-top:6px"><span style="color:#6cc08a">+0,6%</span> en 1 mes</div>
     </div>
     <div class="card kpi">
-      <div class="val" style="color:#fb923c">6.313$</div>
+      <div class="val" style="color:#fb923c">6,313$</div>
       <div class="lbl">Cobre (USD/lb)</div>
-      <div style="margin-top:6px"><span style="color:#6cc08a">+14.7%</span> en 1 mes</div>
+      <div style="margin-top:6px"><span style="color:#6cc08a">+14,7%</span> en 1 mes</div>
     </div>
     <div class="card kpi">
       <div class="val" style="color:#d9a85e">₿ 50.865€</div>
       <div class="lbl">Bitcoin (EUR)</div>
-      <div style="margin-top:6px"><span style="color:#6cc08a">+0.9%</span> en 1 mes</div>
+      <div style="margin-top:6px"><span style="color:#6cc08a">+0,9%</span> en 1 mes</div>
     </div>
     <div class="card kpi">
-      <div class="val" style="color:#8b909a">16.8</div>
+      <div class="val" style="color:#8b909a">16,8</div>
       <div class="lbl">VIX Volatilidad</div>
       <div style="margin-top:6px;color:#6cc08a">
         < 20 — entorno favorable
@@ -114,7 +112,7 @@
   <!-- Gráfico variación 1M -->
   <div class="card">
     <h2 style="color:#8b909a">VARIACIÓN 1 MES — INDICADORES CLAVE</h2>
-    <svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:160px;display:block"><rect x="47.0" y="110.2" width="56.0" height="2.8" fill="#6cc08a" rx="3"/><text x="75.0" y="156" text-anchor="middle" font-size="9" fill="#888">SOX</text><text x="75.0" y="106.2" text-anchor="middle" font-size="9" fill="#6cc08a">+0.6%</text><rect x="117.0" y="40.0" width="56.0" height="73.0" fill="#6cc08a" rx="3"/><text x="145.0" y="156" text-anchor="middle" font-size="9" fill="#888">Cobre</text><text x="145.0" y="36.0" text-anchor="middle" font-size="9" fill="#6cc08a">+14.7%</text><rect x="187.0" y="107.9" width="56.0" height="5.1" fill="#6cc08a" rx="3"/><text x="215.0" y="156" text-anchor="middle" font-size="9" fill="#888">NASDAQ</text><text x="215.0" y="103.9" text-anchor="middle" font-size="9" fill="#6cc08a">+1.0%</text><rect x="257.0" y="108.6" width="56.0" height="4.4" fill="#6cc08a" rx="3"/><text x="285.0" y="156" text-anchor="middle" font-size="9" fill="#888">BTC</text><text x="285.0" y="104.6" text-anchor="middle" font-size="9" fill="#6cc08a">+0.9%</text><rect x="327.0" y="113.0" width="56.0" height="1.2" fill="#d96a5e" rx="3"/><text x="355.0" y="156" text-anchor="middle" font-size="9" fill="#888">Uranio</text><text x="355.0" y="124.1" text-anchor="middle" font-size="9" fill="#d96a5e">-0.2%</text><rect x="397.0" y="113.0" width="56.0" height="2.4" fill="#d96a5e" rx="3"/><text x="425.0" y="156" text-anchor="middle" font-size="9" fill="#888">XLU</text><text x="425.0" y="125.4" text-anchor="middle" font-size="9" fill="#d96a5e">-0.5%</text><rect x="467.0" y="113.0" width="56.0" height="7.0" fill="#d96a5e" rx="3"/><text x="495.0" y="156" text-anchor="middle" font-size="9" fill="#888">Oro</text><text x="495.0" y="130.0" text-anchor="middle" font-size="9" fill="#d96a5e">-1.4%</text><rect x="537.0" y="113.0" width="56.0" height="0.9" fill="#d96a5e" rx="3"/><text x="565.0" y="156" text-anchor="middle" font-size="9" fill="#888">S&P500</text><text x="565.0" y="123.8" text-anchor="middle" font-size="9" fill="#d96a5e">-0.2%</text><line x1="40" y1="113.0" x2="600" y2="113.0" stroke="#444" stroke-width="1"/></svg>
+    <svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:160px;display:block"><rect x="47.0" y="110.2" width="56.0" height="2.8" fill="#6cc08a" rx="3"/><text x="75.0" y="156" text-anchor="middle" font-size="9" fill="#888">SOX</text><text x="75.0" y="106.2" text-anchor="middle" font-size="9" fill="#6cc08a">+0,6%</text><rect x="117.0" y="40.0" width="56.0" height="73.0" fill="#6cc08a" rx="3"/><text x="145.0" y="156" text-anchor="middle" font-size="9" fill="#888">Cobre</text><text x="145.0" y="36.0" text-anchor="middle" font-size="9" fill="#6cc08a">+14,7%</text><rect x="187.0" y="107.9" width="56.0" height="5.1" fill="#6cc08a" rx="3"/><text x="215.0" y="156" text-anchor="middle" font-size="9" fill="#888">NASDAQ</text><text x="215.0" y="103.9" text-anchor="middle" font-size="9" fill="#6cc08a">+1,0%</text><rect x="257.0" y="108.6" width="56.0" height="4.4" fill="#6cc08a" rx="3"/><text x="285.0" y="156" text-anchor="middle" font-size="9" fill="#888">BTC</text><text x="285.0" y="104.6" text-anchor="middle" font-size="9" fill="#6cc08a">+0,9%</text><rect x="327.0" y="113.0" width="56.0" height="1.2" fill="#d96a5e" rx="3"/><text x="355.0" y="156" text-anchor="middle" font-size="9" fill="#888">Uranio</text><text x="355.0" y="124.1" text-anchor="middle" font-size="9" fill="#d96a5e">0,2%</text><rect x="397.0" y="113.0" width="56.0" height="2.4" fill="#d96a5e" rx="3"/><text x="425.0" y="156" text-anchor="middle" font-size="9" fill="#888">XLU</text><text x="425.0" y="125.4" text-anchor="middle" font-size="9" fill="#d96a5e">0,5%</text><rect x="467.0" y="113.0" width="56.0" height="7.0" fill="#d96a5e" rx="3"/><text x="495.0" y="156" text-anchor="middle" font-size="9" fill="#888">Oro</text><text x="495.0" y="130.0" text-anchor="middle" font-size="9" fill="#d96a5e">1,4%</text><rect x="537.0" y="113.0" width="56.0" height="0.9" fill="#d96a5e" rx="3"/><text x="565.0" y="156" text-anchor="middle" font-size="9" fill="#888">S&P500</text><text x="565.0" y="123.8" text-anchor="middle" font-size="9" fill="#d96a5e">0,2%</text><line x1="40" y1="113.0" x2="600" y2="113.0" stroke="#444" stroke-width="1"/></svg>
   </div>
 
   <!-- Señales por pilar -->
@@ -126,98 +124,126 @@
         <tr style="border-bottom:1px solid #262a31">
           <th style="padding:6px 10px;text-align:left;color:#8b909a;font-weight:500;font-size:.8em">SEÑAL</th>
           <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">VALOR</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">1 MES</th>
-          <th style="padding:6px 10px;color:#8b909a;font-weight:500;font-size:.8em">CONDICIÓN</th>
-          <th style="padding:6px 10px;text-align:center;color:#8b909a;font-weight:500;font-size:.8em"></th>
+          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">INTERANUAL</th>
+          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">DESVIACIÓN</th>
+          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">ESTADO</th>
         </tr>
       </thead>
       <tbody><tr><td colspan="5" style="padding:8px 10px 2px;color:#d98a5e;font-weight:bold;font-size:.8em;letter-spacing:.1em">AUTOREPLICACIÓN IA</td></tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">📡 SOX Semiconductores</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">9.491.35</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+0.6%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+2%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
+        <tr title="interanual +32.4 % · -0.02σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">SOX Semiconductores
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">9.491,35</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#6cc08a">+32,4 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−0,02σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">💻 NASDAQ Tech</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">24.730</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+1.0%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+2%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
+        <tr title="interanual +5.6 % · -0.64σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">NASDAQ Tech
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">24.730</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#6cc08a">+5,6 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−0,64σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">🤖 ROBO Robótica</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">70.68</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+3.1%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+2%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span></td>
+        <tr title="interanual +1.7 % · -0.42σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">ROBO Robótica
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">70,68</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#6cc08a">+1,7 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−0,42σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">⚛ QTUM Cuántica</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">126.00</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+2.0%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+3%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
+        <tr title="interanual +14.8 % · -0.59σ sobre 8.3 años">
+          <td style="padding:7px 10px;color:#e7e8ea">QTUM Cuántica
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">126,00</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#6cc08a">+14,8 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−0,59σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr><tr><td colspan="5" style="padding:8px 10px 2px;color:#d9a85e;font-weight:bold;font-size:.8em;letter-spacing:.1em">ESCASEZ DIGITAL</td></tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">₿ BTC momentum</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">50.865€</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+0.9%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+5%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
+        <tr title="interanual -41.9 % · -0.68σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">BTC momentum
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-31</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">50.865€</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#d96a5e">−41,9 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−0,68σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">₿ BTC vs NASDAQ</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">—</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+0.9%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">BTC > NASDAQ 1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
-        </tr><tr><td colspan="5" style="padding:8px 10px 2px;color:#fb923c;font-weight:bold;font-size:.8em;letter-spacing:.1em">ENERGÍA / GRID</td></tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">⚛️ Uranio (Cameco)</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">65.48$</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#d96a5e">-0.2%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+2%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
+        <tr title="interanual -49.1 % · -0.68σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">BTC frente a NASDAQ
+              <div style="color:#5c626c;font-size:.72em">D · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">50.865</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#d96a5e">−49,1 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−0,68σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
+        </tr><tr><td colspan="5" style="padding:8px 10px 2px;color:#fb923c;font-weight:bold;font-size:.8em;letter-spacing:.1em">ENERGÍA Y RED</td></tr>
+        <tr title="interanual -28.1 % · -1.34σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">Uranio (Cameco)
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">65,48$</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#d96a5e">−28,1 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−1,34σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">⚡ XLU Utilities</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">43.00$</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#d96a5e">-0.5%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+1%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
+        <tr title="interanual +3.0 % · -0.59σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">XLU Utilities
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">43,00$</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#6cc08a">+3,0 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−0,59σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr><tr><td colspan="5" style="padding:8px 10px 2px;color:#6cc08a;font-weight:bold;font-size:.8em;letter-spacing:.1em">ESCASEZ FÍSICA</td></tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">🟠 Cobre</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">6.313$</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+14.7%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+2%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span></td>
+        <tr title="interanual +6.0 % · -0.23σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">Cobre
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-31</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">6,313$</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#6cc08a">+6,0 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a;font-weight:400">−0,23σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">🥇 Oro</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">3.576$</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#d96a5e">-1.4%</span></td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">+2%/1M</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
+        <tr title="interanual -17.8 % · -1.78σ sobre 10.0 años">
+          <td style="padding:7px 10px;color:#e7e8ea">Oro
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-31</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">3.576$</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#d96a5e">−17,8 %</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#d98a5e;font-weight:700">−1,78σ</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#d96a5e;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#d96a5e;vertical-align:middle;margin-right:5px"></span>no</td>
         </tr><tr><td colspan="5" style="padding:8px 10px 2px;color:#8b909a;font-weight:bold;font-size:.8em;letter-spacing:.1em">RESILIENCIA</td></tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">📈 Spread 10Y-13W</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">0.75%</td>
-          <td style="padding:6px 10px;text-align:right">—</td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">>0.3%</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span></td>
+        <tr title="nivel 0.75 · +0.32σ frente a su media de 10 años">
+          <td style="padding:7px 10px;color:#e7e8ea">Pendiente 10Y − 13W
+              <div style="color:#5c626c;font-size:.72em">D · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">0,75%</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#5c626c">—</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a">> 0,3 %</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#6cc08a;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#6cc08a;vertical-align:middle;margin-right:5px"></span>activa</td>
         </tr>
-        <tr>
-          <td style="padding:6px 10px;color:#ccc">😰 VIX Volatilidad</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">16.8</td>
-          <td style="padding:6px 10px;text-align:right">—</td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em"><20</td>
-          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span></td>
+        <tr title="nivel 16.82 · -0.13σ frente a su media de 10 años">
+          <td style="padding:7px 10px;color:#e7e8ea">VIX Volatilidad
+              <div style="color:#5c626c;font-size:.72em">M · 2026-12-30</div></td>
+          <td style="padding:7px 10px;color:#fff;text-align:right">16,8</td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#5c626c">—</span></td>
+          <td style="padding:7px 10px;text-align:right"><span style="color:#8b909a">< 20</span></td>
+          <td style="padding:7px 10px;text-align:right;color:#6cc08a;font-size:.8em;white-space:nowrap">
+              <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#6cc08a;vertical-align:middle;margin-right:5px"></span>activa</td>
         </tr></tbody>
     </table>
     </div>
+    <p style="color:#5c626c;font-size:.75rem;margin-top:10px">Interanual: variación a doce meses.
+      Desviación: a cuántas σ está ese interanual de su media de diez años; en naranja cuando llega
+      a 1,5σ. En las dos señales de resiliencia la variable es el nivel, no el retorno, y en esa
+      columna va su umbral. M es dato medido y D derivado; la fecha es la del dato, no la de hoy.</p>
   </div>
 
   <!-- Régimen macro (FRED) -->
@@ -236,36 +262,36 @@
       <tbody>
         <tr>
           <td style="padding:6px 10px;color:#ccc"> Tipos reales 10a (TIPS)</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">2.89%</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+10.0bp</span></td>
+          <td style="padding:6px 10px;color:#fff;text-align:right">2,89%</td>
+          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+10,0bp</span></td>
           <td style="padding:6px 10px;color:#666;font-size:.85em">cae = favorable</td>
           <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
         </tr>
         <tr>
           <td style="padding:6px 10px;color:#ccc"> M2 EE.UU.</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">23.623.4</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+0.4%</span></td>
+          <td style="padding:6px 10px;color:#fff;text-align:right">23.623,4</td>
+          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+0,4%</span></td>
           <td style="padding:6px 10px;color:#666;font-size:.85em">sube = favorable</td>
           <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span></td>
         </tr>
         <tr>
           <td style="padding:6px 10px;color:#ccc"> Balance Fed</td>
           <td style="padding:6px 10px;color:#fff;text-align:right">6.758</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+0.2%</span></td>
+          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+0,2%</span></td>
           <td style="padding:6px 10px;color:#666;font-size:.85em">sube = favorable</td>
           <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span></td>
         </tr>
         <tr>
           <td style="padding:6px 10px;color:#ccc"> Spread High Yield</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">3.51%</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#d96a5e">-17.0bp</span></td>
+          <td style="padding:6px 10px;color:#fff;text-align:right">3,51%</td>
+          <td style="padding:6px 10px;text-align:right"><span style="color:#d96a5e">−17,0bp</span></td>
           <td style="padding:6px 10px;color:#666;font-size:.85em">< 4% = sano</td>
           <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span></td>
         </tr>
         <tr>
           <td style="padding:6px 10px;color:#ccc"> Inflación esperada 10a</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">2.16%</td>
-          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+1.0bp</span></td>
+          <td style="padding:6px 10px;color:#fff;text-align:right">2,16%</td>
+          <td style="padding:6px 10px;text-align:right"><span style="color:#6cc08a">+1,0bp</span></td>
           <td style="padding:6px 10px;color:#666;font-size:.85em">sube = activos reales</td>
           <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span></td>
         </tr></tbody>
@@ -297,7 +323,7 @@
         </tr>
         <tr>
           <td style="padding:6px 10px;color:#ccc"> Uranio spot U3O8</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">89.63$</td>
+          <td style="padding:6px 10px;color:#fff;text-align:right">89,63$</td>
           <td style="padding:6px 10px;text-align:right"><span style="color:#888">—</span></td>
           <td style="padding:6px 10px;color:#666;font-size:.85em">sube = déficit</td>
           <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span></td>
@@ -312,22 +338,22 @@
     <h2 style="color:#8b909a">CONTEXTO DE MERCADO</h2>
     <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #262a31">
       <span style="color:#8b909a">S&P 500</span>
-      <span style="color:#fff">7.331&nbsp;&nbsp;<span style="color:#d96a5e">-0.2%</span></span>
+      <span style="color:#fff">7.331&nbsp;&nbsp;<span style="color:#d96a5e">−0,2%</span></span>
     </div><div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #262a31">
       <span style="color:#8b909a">VIX</span>
-      <span style="color:#fff">16.8&nbsp;&nbsp;<span style="color:#d96a5e">-23.4%</span></span>
+      <span style="color:#fff">16,8&nbsp;&nbsp;<span style="color:#d96a5e">−23,4%</span></span>
     </div><div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #262a31">
       <span style="color:#8b909a">Spread 10Y-13W</span>
-      <span style="color:#fff">0.75%&nbsp;&nbsp;<span style="color:#888">—</span></span>
+      <span style="color:#fff">0,75%&nbsp;&nbsp;<span style="color:#888">—</span></span>
     </div><div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #262a31">
       <span style="color:#8b909a">EUR/USD</span>
-      <span style="color:#fff">1.0589&nbsp;&nbsp;<span style="color:#d96a5e">-2.7%</span></span>
+      <span style="color:#fff">1,0589&nbsp;&nbsp;<span style="color:#d96a5e">−2,7%</span></span>
     </div><div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #262a31">
       <span style="color:#8b909a">Oro (USD)</span>
-      <span style="color:#fff">3.576$&nbsp;&nbsp;<span style="color:#d96a5e">-1.4%</span></span>
+      <span style="color:#fff">3.576$&nbsp;&nbsp;<span style="color:#d96a5e">−1,4%</span></span>
     </div><div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #262a31">
       <span style="color:#8b909a">Petróleo WTI</span>
-      <span style="color:#fff">79.4$&nbsp;&nbsp;<span style="color:#d96a5e">-8.1%</span></span>
+      <span style="color:#fff">79,4$&nbsp;&nbsp;<span style="color:#d96a5e">−8,1%</span></span>
     </div>
   </div>
 
@@ -346,7 +372,7 @@
   
   <div class="card">
     <h2>Desplazamiento hacia capital energético</h2>
-    <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">Utilities eléctricas y de gas</span><span style="text-align:right"><b>102.5</b><br><span style="color:var(--faint);font-size:.76rem">1m -2.2% · 2026-11-01</span></span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">Precio del kWh</span><span style="text-align:right"><b>0.194 $</b><br><span style="color:var(--faint);font-size:.76rem">1m +2.1% · 2026-11-01</span></span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">Precio del procesamiento de datos</span><span style="text-align:right"><b>113.5</b><br><span style="color:var(--faint);font-size:.76rem">1m -1.2% · 2026-11-01</span></span></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">Utilities eléctricas y de gas</span><span style="text-align:right"><b>102,5</b><br><span style="color:var(--faint);font-size:.76rem">1m −2,2 % · 2026-11-01</span></span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">Precio del kWh</span><span style="text-align:right"><b>0,194 $</b><br><span style="color:var(--faint);font-size:.76rem">1m +2,1 % · 2026-11-01</span></span></div><div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="color:var(--muted)">Precio del procesamiento de datos</span><span style="text-align:right"><b>113,5</b><br><span style="color:var(--faint);font-size:.76rem">1m −1,2 % · 2026-11-01</span></span></div>
     <p style="color:var(--faint);font-size:.78rem;margin-top:10px">
       Si el trabajo cognitivo se abarata mientras la electricidad sube en producción y en precio,
       el desplazamiento aparece aquí. Series mensuales de FRED, con retardo de semanas, y solo de
@@ -355,11 +381,17 @@
 
   <!-- Tesis: proyección logística -->
   <div class="card">
-    <h2 style="color:#8b909a">TESIS — V(t) = Capital × (1+r)ᵗ × Φ_L(t) / Φ_L(0)</h2>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="color:#8b909a;margin:0">TESIS — V(t) = Capital × (1+r)ᵗ × Φ_L(t) / Φ_L(0)</h2>
+      <span class="tag" style="background:#d9a85e22;color:#d9a85e;border:1px solid #d9a85e44">ESCENARIO · NO ES UN DATO</span>
+    </div>
+    <p style="color:#d9a85e;font-size:.8rem;margin:8px 0 0">Lo de abajo es una proyección con
+      parámetros elegidos a mano, no una medición. Ninguna de sus cifras entra en el recuento de
+      señales.</p>
     <p style="color:#8b909a;font-size:.8rem;margin-bottom:16px">
       Φ_L(t) = 1 + K / (1 + e<sup>−γ·(t−t₀)</sup>) &nbsp;·&nbsp;
       t₀ = 5 (año 2031) &nbsp;·&nbsp;
-      Inversión ejemplo: €10,000
+      Inversión ejemplo: €10.000
     </p>
 
     <!-- Leyenda -->
@@ -383,9 +415,9 @@
           <th style="padding:6px 10px;text-align:right;color:#8b909a;font-size:.8em">€ año 10</th>
         </tr>
       </thead>
-      <tbody><tr><td style="padding:6px 10px;color:#6cc08a;font-weight:700">BASE</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">20%</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">2.0</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">0.50</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">€43,211</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">€153,126</td></tr>
-<tr><td style="padding:6px 10px;color:#d9a85e;font-weight:700">ÓPTIMO</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">25%</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">4.0</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">0.90</td><td style="padding:6px 10px;text-align:right;color:#d9a85e">€87,699</td><td style="padding:6px 10px;text-align:right;color:#d9a85e">€442,137</td></tr>
-<tr><td style="padding:6px 10px;color:#8b909a;font-weight:700">ACELERADO</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">30%</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">6.0</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">1.50</td><td style="padding:6px 10px;text-align:right;color:#8b909a">€148,026</td><td style="padding:6px 10px;text-align:right;color:#8b909a">€961,364</td></tr>
+      <tbody><tr><td style="padding:6px 10px;color:#6cc08a;font-weight:700">BASE</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">20%</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">2,0</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">0,50</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">€43.211</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">€153.126</td></tr>
+<tr><td style="padding:6px 10px;color:#d9a85e;font-weight:700">ÓPTIMO</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">25%</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">4,0</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">0,90</td><td style="padding:6px 10px;text-align:right;color:#d9a85e">€87.699</td><td style="padding:6px 10px;text-align:right;color:#d9a85e">€442.137</td></tr>
+<tr><td style="padding:6px 10px;color:#8b909a;font-weight:700">ACELERADO</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">30%</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">6,0</td><td style="padding:6px 10px;text-align:right;color:#6cc08a">1,50</td><td style="padding:6px 10px;text-align:right;color:#8b909a">€148.026</td><td style="padding:6px 10px;text-align:right;color:#8b909a">€961.364</td></tr>
 </tbody>
     </table>
     </div>
@@ -403,17 +435,17 @@
             <th style="padding:4px 10px;text-align:right;color:#6cc08a;font-size:.8em">BASE</th><th style="padding:4px 10px;text-align:right;color:#d9a85e;font-size:.8em">ÓPTIMO</th><th style="padding:4px 10px;text-align:right;color:#8b909a;font-size:.8em">ACELERADO</th>
           </tr>
         </thead>
-        <tbody><tr style="font-weight:700"><td style="padding:4px 10px;color:#8b909a">2026</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€10.000 <span style="color:#8b909a;font-size:.8em">×1.0</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€10.000 <span style="color:#8b909a;font-size:.8em">×1.0</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€10.000 <span style="color:#8b909a;font-size:.8em">×1.0</span></td></tr>
-<tr><td style="padding:4px 10px;color:#8b909a">2027</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€12.903 <span style="color:#8b909a;font-size:.8em">×1.3</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€13.248 <span style="color:#8b909a;font-size:.8em">×1.3</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€13.149 <span style="color:#8b909a;font-size:.8em">×1.3</span></td></tr>
-<tr><td style="padding:4px 10px;color:#8b909a">2028</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€17.065 <span style="color:#8b909a;font-size:.8em">×1.7</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€18.737 <span style="color:#8b909a;font-size:.8em">×1.9</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€17.955 <span style="color:#8b909a;font-size:.8em">×1.8</span></td></tr>
-<tr><td style="padding:4px 10px;color:#8b909a">2029</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€23.074 <span style="color:#8b909a;font-size:.8em">×2.3</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€29.325 <span style="color:#8b909a;font-size:.8em">×2.9</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€28.128 <span style="color:#8b909a;font-size:.8em">×2.8</span></td></tr>
-<tr><td style="padding:4px 10px;color:#8b909a">2030</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€31.599 <span style="color:#8b909a;font-size:.8em">×3.2</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€50.426 <span style="color:#8b909a;font-size:.8em">×5.0</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€59.625 <span style="color:#8b909a;font-size:.8em">×6.0</span></td></tr>
-<tr style="font-weight:700"><td style="padding:4px 10px;color:#8b909a">2031</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€43.211 <span style="color:#8b909a;font-size:.8em">×4.3</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€87.699 <span style="color:#8b909a;font-size:.8em">×8.8</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€148.026 <span style="color:#8b909a;font-size:.8em">×14.8</span></td></tr>
-<tr><td style="padding:4px 10px;color:#8b909a">2032</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€58.203 <span style="color:#8b909a;font-size:.8em">×5.8</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€140.457 <span style="color:#8b909a;font-size:.8em">×14.0</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€284.102 <span style="color:#8b909a;font-size:.8em">×28.4</span></td></tr>
-<tr><td style="padding:4px 10px;color:#8b909a">2033</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€76.601 <span style="color:#8b909a;font-size:.8em">×7.7</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€202.465 <span style="color:#8b909a;font-size:.8em">×20.2</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€419.991 <span style="color:#8b909a;font-size:.8em">×42.0</span></td></tr>
-<tr><td style="padding:4px 10px;color:#8b909a">2034</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€98.381 <span style="color:#8b909a;font-size:.8em">×9.8</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€271.095 <span style="color:#8b909a;font-size:.8em">×27.1</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€563.764 <span style="color:#8b909a;font-size:.8em">×56.4</span></td></tr>
-<tr><td style="padding:4px 10px;color:#8b909a">2035</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€123.722 <span style="color:#8b909a;font-size:.8em">×12.4</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€349.254 <span style="color:#8b909a;font-size:.8em">×34.9</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€738.293 <span style="color:#8b909a;font-size:.8em">×73.8</span></td></tr>
-<tr style="font-weight:700"><td style="padding:4px 10px;color:#8b909a">2036</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€153.126 <span style="color:#8b909a;font-size:.8em">×15.3</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€442.137 <span style="color:#8b909a;font-size:.8em">×44.2</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€961.364 <span style="color:#8b909a;font-size:.8em">×96.1</span></td></tr>
+        <tbody><tr style="font-weight:700"><td style="padding:4px 10px;color:#8b909a">2026</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€10.000 <span style="color:#8b909a;font-size:.8em">×1,0</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€10.000 <span style="color:#8b909a;font-size:.8em">×1,0</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€10.000 <span style="color:#8b909a;font-size:.8em">×1,0</span></td></tr>
+<tr><td style="padding:4px 10px;color:#8b909a">2027</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€12.903 <span style="color:#8b909a;font-size:.8em">×1,3</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€13.248 <span style="color:#8b909a;font-size:.8em">×1,3</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€13.149 <span style="color:#8b909a;font-size:.8em">×1,3</span></td></tr>
+<tr><td style="padding:4px 10px;color:#8b909a">2028</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€17.065 <span style="color:#8b909a;font-size:.8em">×1,7</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€18.737 <span style="color:#8b909a;font-size:.8em">×1,9</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€17.955 <span style="color:#8b909a;font-size:.8em">×1,8</span></td></tr>
+<tr><td style="padding:4px 10px;color:#8b909a">2029</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€23.074 <span style="color:#8b909a;font-size:.8em">×2,3</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€29.325 <span style="color:#8b909a;font-size:.8em">×2,9</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€28.128 <span style="color:#8b909a;font-size:.8em">×2,8</span></td></tr>
+<tr><td style="padding:4px 10px;color:#8b909a">2030</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€31.599 <span style="color:#8b909a;font-size:.8em">×3,2</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€50.426 <span style="color:#8b909a;font-size:.8em">×5,0</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€59.625 <span style="color:#8b909a;font-size:.8em">×6,0</span></td></tr>
+<tr style="font-weight:700"><td style="padding:4px 10px;color:#8b909a">2031</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€43.211 <span style="color:#8b909a;font-size:.8em">×4,3</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€87.699 <span style="color:#8b909a;font-size:.8em">×8,8</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€148.026 <span style="color:#8b909a;font-size:.8em">×14,8</span></td></tr>
+<tr><td style="padding:4px 10px;color:#8b909a">2032</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€58.203 <span style="color:#8b909a;font-size:.8em">×5,8</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€140.457 <span style="color:#8b909a;font-size:.8em">×14,0</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€284.102 <span style="color:#8b909a;font-size:.8em">×28,4</span></td></tr>
+<tr><td style="padding:4px 10px;color:#8b909a">2033</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€76.601 <span style="color:#8b909a;font-size:.8em">×7,7</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€202.465 <span style="color:#8b909a;font-size:.8em">×20,2</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€419.991 <span style="color:#8b909a;font-size:.8em">×42,0</span></td></tr>
+<tr><td style="padding:4px 10px;color:#8b909a">2034</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€98.381 <span style="color:#8b909a;font-size:.8em">×9,8</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€271.095 <span style="color:#8b909a;font-size:.8em">×27,1</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€563.764 <span style="color:#8b909a;font-size:.8em">×56,4</span></td></tr>
+<tr><td style="padding:4px 10px;color:#8b909a">2035</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€123.722 <span style="color:#8b909a;font-size:.8em">×12,4</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€349.254 <span style="color:#8b909a;font-size:.8em">×34,9</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€738.293 <span style="color:#8b909a;font-size:.8em">×73,8</span></td></tr>
+<tr style="font-weight:700"><td style="padding:4px 10px;color:#8b909a">2036</td><td style="padding:4px 10px;text-align:right;color:#6cc08a">€153.126 <span style="color:#8b909a;font-size:.8em">×15,3</span></td><td style="padding:4px 10px;text-align:right;color:#d9a85e">€442.137 <span style="color:#8b909a;font-size:.8em">×44,2</span></td><td style="padding:4px 10px;text-align:right;color:#8b909a">€961.364 <span style="color:#8b909a;font-size:.8em">×96,1</span></td></tr>
 </tbody>
       </table>
       </div>
