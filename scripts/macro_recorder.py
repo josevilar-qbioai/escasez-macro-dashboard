@@ -53,6 +53,25 @@ MACRO_TICKERS = [
 
 SNAPSHOT_FILE = "macro_snapshot.json"
 
+# Historico largo por serie: una fila fecha,valor. Se reescribe entero en cada
+# ejecucion, asi que se autocorrige si una descarga vino mal. Lo necesitan las
+# reglas de disparo por desviacion, que miran diez anos.
+SERIES_SUBDIR = "series"
+HIST_DIR = None   # lo fija main() con la carpeta de historico
+
+
+def guardar_serie_csv(hist_dir, clave, pts):
+    """pts: lista de (fecha YYYY-MM-DD, valor). Escribe ordenado de antigua a reciente."""
+    if not pts or hist_dir is None:
+        return
+    d = Path(hist_dir) / SERIES_SUBDIR
+    d.mkdir(parents=True, exist_ok=True)
+    filas = sorted({str(f): float(v) for f, v in pts if v is not None}.items())
+    with open(d / f"{clave}.csv", "w", encoding="utf-8") as f:
+        f.write("fecha,valor\n")
+        for fecha, v in filas:
+            f.write(f"{fecha},{v:.6g}\n")
+
 # ── Series FRED (régimen macro) ────────────────────────────────────────────────
 # La API key se lee de la variable de entorno FRED_API_KEY (secret de GitHub).
 # (series_id, clave_json, nombre, unidad, decimales, modo_cambio, escala)
@@ -123,6 +142,7 @@ def fetch_fred(result: dict):
                 "chg_unit": chg_unit, "valor": round(v0, max(dec, 2)),
                 "fecha": d0, "chg_1d": None, "chg_1sem": c1s, "chg_1mes": c1m,
             }
+            guardar_serie_csv(HIST_DIR, k, pts)
             print(f"  ✓  {k:9s} {v0:>12.{dec}f}{unidad}  (FRED {sid})")
         except Exception as e:
             print(f"  ✗  {k} ({sid}): {e}")
@@ -161,14 +181,18 @@ def fetch_macro_data() -> dict:
     for yf_ticker, key, nombre, unidad, decimales in MACRO_TICKERS:
         try:
             t   = yf.Ticker(yf_ticker)
-            df  = t.history(period="400d", auto_adjust=True)
+            df  = t.history(period="10y", auto_adjust=True)
 
             if df.empty or len(df) < 2:
                 print(f"  ⚠  {key} ({yf_ticker}): sin datos")
                 continue
 
-            closes  = list(df["Close"].dropna())
-            dates   = [d.strftime("%Y-%m-%d") for d in df.index]
+            # Fecha y cierre tienen que salir de la MISMA serie ya limpia: si se
+            # toma el indice completo y los cierres sin huecos, un cierre que falte
+            # desalinea las dos listas y todo lo de abajo queda corrido un dia.
+            serie_c = df["Close"].dropna()
+            closes  = list(serie_c)
+            dates   = [d.strftime("%Y-%m-%d") for d in serie_c.index]
 
             if not closes:
                 continue
@@ -206,6 +230,8 @@ def fetch_macro_data() -> dict:
                 "chg_1mes":  chg_1mes,
                 "chg_12m":   chg_12m,
             }
+
+            guardar_serie_csv(HIST_DIR, key, list(zip(dates, closes)))
 
             flecha = "↑" if (chg_1d or 0) >= 0 else "↓"
             print(f"  ✓  {key:8s}  {val_hoy:>12.{decimales}f}{unidad}  1d {flecha}{abs(chg_1d or 0):.1f}{chg_unit}")
@@ -345,6 +371,9 @@ def main():
     hist_dir = Path(args.dir)
     if not hist_dir.is_absolute():
         hist_dir = Path.cwd() / hist_dir
+
+    global HIST_DIR
+    HIST_DIR = hist_dir
 
     data = fetch_macro_data()
     out  = save_snapshot(data, hist_dir)

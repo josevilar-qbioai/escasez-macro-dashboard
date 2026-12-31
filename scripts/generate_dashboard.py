@@ -41,7 +41,243 @@ def fchg(c, unit="%"):
     sign = "+" if c >= 0 else ""
     return f'<span style="color:{col}">{sign}{c:.1f}{unit}</span>'
 
-# ── Calcular señales ──────────────────────────────────────────────────────────
+
+# ── Motor de disparo por desviación ───────────────────────────────────────────
+# Antes cada señal se encendía con una subida de un 2 o un 3 % en un mes. Un mes
+# bueno no es una tendencia, así que ahora hay dos formas de encenderse:
+#   · desviación: la variable está a 1,5σ o más de su media de 10 años
+#   · tendencia:  el interanual va en la dirección de la tesis en dos lecturas seguidas
+# Para un precio la variable NO es el nivel, que no vuelve a su media y estaría
+# siempre disparado, sino el retorno a 12 meses, comparado con la distribución de
+# los retornos a 12 meses de los últimos 10 años. Para el VIX y la pendiente de
+# tipos, que sí revierten, la variable es el nivel y se conserva su umbral.
+SERIES_DIR = ROOT / "historico" / "series"
+SESIONES_ANIO = 252
+Z_UMBRAL = 1.5
+DIAS_CICLO = {"diaria": 5, "semanal": 21, "mensual": 70, "trimestral": 200, "anual": 460}
+
+
+def leer_serie(clave):
+    if clave == "SPREAD":   # derivada: no se descarga, es 10 años menos 13 semanas
+        a, b = dict(leer_serie("US10Y")), dict(leer_serie("US13W"))
+        return [(f, a[f] - b[f]) for f in sorted(set(a) & set(b))]
+    f = SERIES_DIR / f"{clave}.csv"
+    if not f.exists():
+        return []
+    out = []
+    for i, ln in enumerate(f.read_text(encoding="utf-8").splitlines()):
+        if i == 0 or not ln.strip():
+            continue
+        fecha, _, val = ln.partition(",")
+        try:
+            out.append((fecha, float(val)))
+        except ValueError:
+            pass
+    return out
+
+
+def _stats(xs):
+    n = len(xs)
+    if n < 2:
+        return None, None
+    m = sum(xs) / n
+    var = sum((x - m) ** 2 for x in xs) / (n - 1)
+    return m, math.sqrt(var)
+
+
+def _anios(pts):
+    try:
+        d0 = _dt.date.fromisoformat(pts[0][0])
+        d1 = _dt.date.fromisoformat(pts[-1][0])
+        return round((d1 - d0).days / 365.25, 1)
+    except (ValueError, IndexError):
+        return 0.0
+
+
+def retornos(pts, dias=365):
+    """Retornos a `dias` naturales. La ventana va por FECHA, no por número de filas:
+    una serie diaria de cripto tiene 365 filas al año y una mensual de FRED tiene 12,
+    así que contar filas daría ventanas de meses o de décadas según la serie."""
+    fechas = [f for f, _ in pts]
+    vals = [v for _, v in pts]
+    out, j = [], 0
+    for i, f in enumerate(fechas):
+        try:
+            objetivo = (_dt.date.fromisoformat(f) - _dt.timedelta(days=dias)).isoformat()
+        except ValueError:
+            continue
+        while j + 1 < len(fechas) and fechas[j + 1] <= objetivo:
+            j += 1
+        if fechas[j] <= objetivo and vals[j]:
+            out.append((f, vals[i] / vals[j] - 1))
+    return out
+
+
+def z_retorno(clave, dias=365):
+    """z del retorno a 12 meses frente a la distribución de retornos a 12 meses."""
+    pts = leer_serie(clave)
+    if len(pts) < 30:
+        return None
+    rets = retornos(pts, dias)
+    if len(rets) < 60:
+        return None
+    m, s = _stats([x for _, x in rets])
+    if not s:
+        return None
+    return {"z": (rets[-1][1] - m) / s, "r12": rets[-1][1], "fecha": pts[-1][0],
+            "n_obs": len(rets), "anios": _anios(pts), "tipo": "retorno"}
+
+
+def z_nivel(clave, dias=None):
+    """z del nivel frente a su media. Para variables que sí revierten a la media."""
+    pts = leer_serie(clave)
+    if len(pts) < 30:
+        return None
+    sub = pts[-dias:] if dias else pts
+    vals = [v for _, v in sub]
+    m, s = _stats(vals)
+    if not s:
+        return None
+    return {"z": (vals[-1] - m) / s, "nivel": vals[-1], "fecha": pts[-1][0],
+            "n_obs": len(vals), "anios": _anios(sub), "tipo": "nivel"}
+
+
+def z_diferencia(clave_a, clave_b, dias=365):
+    """z de la diferencia entre los retornos a 12 meses de dos series."""
+    a, b = dict(leer_serie(clave_a)), dict(leer_serie(clave_b))
+    comunes = sorted(set(a) & set(b))
+    if len(comunes) < 30:
+        return None
+    ra = dict(retornos([(f, a[f]) for f in comunes], dias))
+    rb = dict(retornos([(f, b[f]) for f in comunes], dias))
+    fechas = sorted(set(ra) & set(rb))
+    difs = [ra[f] - rb[f] for f in fechas]
+    if len(difs) < 60:
+        return None
+    m, s = _stats(difs)
+    if not s:
+        return None
+    return {"z": (difs[-1] - m) / s, "r12": difs[-1], "fecha": fechas[-1],
+            "n_obs": len(difs), "anios": _anios([(f, 0) for f in comunes]), "tipo": "diferencia"}
+
+
+def fila_anterior():
+    """Última fila guardada de serie.jsonl que no sea la de hoy."""
+    f = ROOT / "historico" / "serie.jsonl"
+    if not f.exists():
+        return {}
+    hoy = _dt.date.today().isoformat()
+    prev = {}
+    for ln in f.read_text(encoding="utf-8").splitlines():
+        if not ln.strip():
+            continue
+        try:
+            row = json.loads(ln)
+        except ValueError:
+            continue
+        if row.get("fecha_dato") != hoy:
+            prev = row
+    return prev
+
+
+PREV = fila_anterior()
+PREV_R12 = (PREV.get("r12") or {}) if isinstance(PREV.get("r12"), dict) else {}
+
+
+def atrasada(fecha, ciclo):
+    if not fecha:
+        return True
+    try:
+        d = _dt.date.fromisoformat(fecha)
+    except ValueError:
+        return True
+    return (_dt.date.today() - d).days > DIAS_CICLO.get(ciclo, 70)
+
+
+# sid, pilar, etiqueta, clave, modo, dirección, evidencia, ciclo, decimales, unidad
+SENALES_DEF = [
+    ("S1",  "AUTOREPLICACIÓN IA", "SOX Semiconductores", "SOX",     "retorno",    +1, "M", "diaria", 2, ""),
+    ("S2",  "AUTOREPLICACIÓN IA", "NASDAQ Tech",         "NASDAQ",  "retorno",    +1, "M", "diaria", 0, ""),
+    ("S3",  "AUTOREPLICACIÓN IA", "ROBO Robótica",       "ROBO",    "retorno",    +1, "M", "diaria", 2, ""),
+    ("S4",  "AUTOREPLICACIÓN IA", "QTUM Cuántica",       "QTUM",    "retorno",    +1, "M", "diaria", 2, ""),
+    ("S5",  "ESCASEZ DIGITAL",    "BTC momentum",        "BTC",     "retorno",    +1, "M", "diaria", 0, "€"),
+    ("S6",  "ESCASEZ DIGITAL",    "BTC frente a NASDAQ", "BTC",     "diferencia", +1, "D", "diaria", 0, ""),
+    ("S7",  "ENERGÍA Y RED",      "Uranio (Cameco)",     "URANIUM", "retorno",    +1, "M", "diaria", 2, "$"),
+    ("S8",  "ENERGÍA Y RED",      "XLU Utilities",       "XLU",     "retorno",    +1, "M", "diaria", 2, "$"),
+    ("S9",  "ESCASEZ FÍSICA",     "Cobre",               "COPPER",  "retorno",    +1, "M", "diaria", 3, "$"),
+    ("S10", "ESCASEZ FÍSICA",     "Oro",                 "GOLD",    "retorno",    +1, "M", "diaria", 0, "$"),
+    ("S11", "RESILIENCIA",        "Pendiente 10Y − 13W", "SPREAD",  "umbral",     +1, "D", "diaria", 2, "%"),
+    ("S12", "RESILIENCIA",        "VIX Volatilidad",     "VIX",     "umbral",     -1, "M", "diaria", 1, ""),
+]
+UMBRALES = {"S11": ("> 0,3 %", lambda v: v is not None and v > 0.3),
+            "S12": ("< 20", lambda v: v is not None and v < 20)}
+
+senales = []
+for sid, pilar, etiqueta, clave, modo, direccion, evid, ciclo, dec, unidad in SENALES_DEF:
+    valor = ind.get(clave, {}).get("valor")
+    fecha_v = ind.get(clave, {}).get("fecha")
+    st = None
+    if modo == "retorno":
+        st = z_retorno(clave)
+    elif modo == "diferencia":
+        st = z_diferencia("BTC", "NASDAQ")
+    r12 = (st or {}).get("r12")
+    z = (st or {}).get("z")
+
+    # tendencia: el interanual va en la dirección de la tesis en dos lecturas seguidas
+    prev_r12 = PREV_R12.get(sid)
+    tendencia = (r12 is not None and prev_r12 is not None
+                 and r12 * direccion > 0 and prev_r12 * direccion > 0)
+    desviacion = z is not None and z * direccion >= Z_UMBRAL
+
+    if modo == "umbral":
+        regla, test = UMBRALES[sid]
+        nivel = z_nivel(clave)
+        zn = (nivel or {}).get("z")
+        activa = bool(test(valor))
+        detalle = (f"nivel {valor:.2f}" if valor is not None else "sin valor")
+        if zn is not None:
+            detalle += f" · {zn:+.2f}σ frente a su media de 10 años"
+        estado = "activa" if activa else "no_activa"
+        if valor is None:
+            estado = "sin_dato"
+        fecha_s = fecha_v
+    else:
+        regla = "1,5σ o tendencia interanual en 2 lecturas"
+        if st is None:
+            estado, detalle, fecha_s = "sin_dato", "sin histórico suficiente para calcular σ", fecha_v
+        else:
+            estado = "activa" if (desviacion or tendencia) else "no_activa"
+            porqué = []
+            if desviacion:
+                porqué.append("desviación")
+            if tendencia:
+                porqué.append("tendencia")
+            detalle = (f"interanual {r12*100:+.1f} % · {z:+.2f}σ sobre {st['anios']} años"
+                       + (" · " + " y ".join(porqué) if porqué else ""))
+            fecha_s = st["fecha"]
+
+    if estado != "sin_dato" and atrasada(fecha_s, ciclo):
+        estado, detalle = "gris", (detalle + " · dato atrasado: no cuenta").strip(" ·")
+
+    senales.append(dict(sid=sid, pilar=pilar, etiqueta=etiqueta, clave=clave, modo=modo,
+                        evidencia=evid, ciclo=ciclo, valor=valor, dec=dec, unidad=unidad,
+                        z=z, r12=r12, estado=estado, detalle=detalle, regla=regla,
+                        fecha=fecha_s))
+
+RECIENTES = [s for s in senales if s["estado"] in ("activa", "no_activa")]
+ACTIVAS = [s for s in senales if s["estado"] == "activa"]
+FUERA = [s["sid"] for s in senales if s["estado"] in ("gris", "sin_dato")]
+recuento_txt = f"{len(ACTIVAS)} activas / {len(RECIENTES)} con dato reciente"
+recuento_det = ("fuera del recuento: " + ", ".join(FUERA)) if FUERA else "todas las señales con dato reciente"
+EVID_TXT = {"M": "M · medido", "D": "D · derivado", "E": "E · escenario"}
+
+if os.environ.get("DASH_DEBUG"):
+    for s in senales:
+        print(f"  {s['sid']:4s} {s['etiqueta']:22s} {s['estado']:9s} {s['detalle']}")
+    print(f"  → {recuento_txt} · {recuento_det}")
+
+# ── Señales con las reglas antiguas (v1), solo para no romper la serie ──────────────────────────────────────────────────────────
 sox_v,   sox_1m,  _  = gv("SOX")
 cop_v,   cop_1m,  _  = gv("COPPER")
 nas_v,   nas_1m,  _  = gv("NASDAQ")
@@ -71,15 +307,16 @@ checks = [sox_up, nas_ok, robo_ok, qtum_ok, btc_mom, btc_beat, ur_ok, xlu_ok, co
 score_n   = sum(1 for c in checks if c)
 score_pct = score_n / len(checks) * 100
 
-if score_pct >= 65:
-    score_label = "TESIS EN MARCHA"
-    score_col   = "#6cc08a"
-elif score_pct >= 40:
-    score_label = "SEÑALES MIXTAS"
-    score_col   = "#d9a85e"
+# El rotulo sale del recuento nuevo, no del porcentaje de las reglas viejas.
+_frac = (len(ACTIVAS) / len(RECIENTES)) if RECIENTES else 0
+if not RECIENTES:
+    score_label, score_col = "SIN DATO RECIENTE", "#5c626c"
+elif _frac >= 0.65:
+    score_label, score_col = "TESIS EN MARCHA", "#6cc08a"
+elif _frac >= 0.40:
+    score_label, score_col = "SEÑALES MIXTAS", "#d9a85e"
 else:
-    score_label = "TESIS DÉBIL"
-    score_col   = "#d96a5e"
+    score_label, score_col = "POCAS SEÑALES ACTIVAS", "#d96a5e"
 
 # Correlación SOX/Cobre
 if sox_up and cop_up:
@@ -164,8 +401,15 @@ def guardar_serie():
     fila = {
         "fecha_dato": fecha_dato,
         "actualizado": updated,
+        "reglas": "v1+v2",
         "score_n": score_n,
         "score_pct": round(score_pct, 2),
+        "activas": len(ACTIVAS),
+        "recientes": len(RECIENTES),
+        "fuera_recuento": FUERA,
+        "r12": {s["sid"]: (round(s["r12"], 4) if s["r12"] is not None else None) for s in senales},
+        "z": {s["sid"]: (round(s["z"], 2) if s["z"] is not None else None) for s in senales},
+        "estado_senal": {s["sid"]: s["estado"] for s in senales},
         "estado_detector": corr_label,
         "sox_up": bool(sox_up),
         "cobre_up": bool(cop_up),
@@ -203,7 +447,12 @@ def guardar_serie():
 
 serie_filas = guardar_serie() or []
 
-bar_pct = int(score_pct)
+bar_pct = int(len(ACTIVAS) / len(RECIENTES) * 100) if RECIENTES else 0
+# El porcentaje de las reglas viejas se sigue calculando y guardando en la serie,
+# para no romper el historico, pero ya no encabeza la tarjeta.
+nota_v1 = (f"Con las reglas anteriores, que se encendían con una subida del 2 o el 3 % en un mes, "
+           f"la lectura de hoy sería {score_pct:.0f} % ({score_n}/12). Se sigue guardando en la serie "
+           f"para poder comparar, pero no se muestra como titular: un mes bueno no es una tendencia.")
 
 # ── Modelo TESIS ───────────────────────────────────────────────────────────────
 import math as _math
@@ -456,30 +705,36 @@ def signal_row(icon, label, val_s, chg_html, condition, ok):
           <td style="padding:6px 10px;text-align:center">{dot}</td>
         </tr>"""
 
+COLOR_PILAR = {"AUTOREPLICACIÓN IA": "#d98a5e", "ESCASEZ DIGITAL": "#d9a85e",
+               "ENERGÍA Y RED": "#fb923c", "ESCASEZ FÍSICA": "#6cc08a",
+               "RESILIENCIA": "#8b909a"}
+PUNTO = {"activa": "#6cc08a", "no_activa": "#d96a5e", "gris": "#5c626c", "sin_dato": "#5c626c"}
+
+
+def fila_senal(s):
+    col = PUNTO[s["estado"]]
+    opaco = ' style="opacity:.45"' if s["estado"] in ("gris", "sin_dato") else ""
+    val = fval(s["valor"], s["dec"], s["unidad"])
+    return f"""
+        <tr{opaco}>
+          <td style="padding:6px 10px;color:#ccc">{s['etiqueta']}
+              <div style="color:#5c626c;font-size:.75em">{EVID_TXT.get(s['evidencia'], '')} · {s['fecha'] or '—'}</div></td>
+          <td style="padding:6px 10px;color:#fff;text-align:right">{val}</td>
+          <td style="padding:6px 10px;color:#8b909a;text-align:right;font-size:.85em">{s['detalle']}</td>
+          <td style="padding:6px 10px;color:#666;font-size:.85em">{s['regla']}</td>
+          <td style="padding:6px 10px;text-align:center"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:{col};vertical-align:middle"></span></td>
+        </tr>"""
+
+
 signals_html = ""
-# Autoreplicación IA
-signals_html += f'<tr><td colspan="5" style="padding:8px 10px 2px;color:#d98a5e;font-weight:bold;font-size:.8em;letter-spacing:.1em">AUTOREPLICACIÓN IA</td></tr>'
-signals_html += signal_row("📡","SOX Semiconductores", fval(sox_v,2,""),  fchg(sox_1m),  "+2%/1M", sox_up)
-signals_html += signal_row("💻","NASDAQ Tech",          fval(nas_v,0,""),  fchg(nas_1m),  "+2%/1M", nas_ok)
-signals_html += signal_row("🤖","ROBO Robótica",        fval(robo_v,2,""), fchg(robo_1m), "+2%/1M", robo_ok)
-signals_html += signal_row("⚛","QTUM Cuántica",         fval(qtum_v,2,""), fchg(qtum_1m), "+3%/1M", qtum_ok)
-
-signals_html += f'<tr><td colspan="5" style="padding:8px 10px 2px;color:#d9a85e;font-weight:bold;font-size:.8em;letter-spacing:.1em">ESCASEZ DIGITAL</td></tr>'
-signals_html += signal_row("₿","BTC momentum",        fval(btc_v,0,"€"), fchg(btc_1m), "+5%/1M", btc_mom)
-btc_beat_chg  = fchg(btc_1m) if btc_1m is not None else '—'
-signals_html += signal_row("₿","BTC vs NASDAQ",       "—", btc_beat_chg, "BTC > NASDAQ 1M", btc_beat)
-
-signals_html += f'<tr><td colspan="5" style="padding:8px 10px 2px;color:#fb923c;font-weight:bold;font-size:.8em;letter-spacing:.1em">ENERGÍA / GRID</td></tr>'
-signals_html += signal_row("⚛️","Uranio (Cameco)",     fval(ur_v,2,"$"), fchg(ur_1m), "+2%/1M", ur_ok)
-signals_html += signal_row("⚡","XLU Utilities",       fval(xlu_v,2,"$"), fchg(xlu_1m), "+1%/1M", xlu_ok)
-
-signals_html += f'<tr><td colspan="5" style="padding:8px 10px 2px;color:#6cc08a;font-weight:bold;font-size:.8em;letter-spacing:.1em">ESCASEZ FÍSICA</td></tr>'
-signals_html += signal_row("🟠","Cobre",               fval(cop_v,3,"$"), fchg(cop_1m), "+2%/1M", cop_up)
-signals_html += signal_row("🥇","Oro",                  fval(gold_v,0,"$"), fchg(gold_1m), "+2%/1M", gold_ok)
-
-signals_html += f'<tr><td colspan="5" style="padding:8px 10px 2px;color:#8b909a;font-weight:bold;font-size:.8em;letter-spacing:.1em">RESILIENCIA</td></tr>'
-signals_html += signal_row("📈","Spread 10Y-13W",      fval(sp_v,2,"%"), "—", ">0.3%", spr_ok)
-signals_html += signal_row("😰","VIX Volatilidad",     fval(vix_v,1,""), "—", "<20", vix_ok)
+_pilar = None
+for s in senales:
+    if s["pilar"] != _pilar:
+        _pilar = s["pilar"]
+        c = COLOR_PILAR.get(_pilar, "#8b909a")
+        signals_html += (f'<tr><td colspan="5" style="padding:8px 10px 2px;color:{c};font-weight:bold;'
+                         f'font-size:.8em;letter-spacing:.1em">{_pilar}</td></tr>')
+    signals_html += fila_senal(s)
 
 # Contexto
 def ctx_row(k, label, dec=2, unit=""):
@@ -624,14 +879,16 @@ html = f"""<!DOCTYPE html>
   <!-- Score y correlación SOX/Cobre -->
   <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-      <h2 style="margin:0;color:#d98a5e">⚡ SCORE ESCASEZ</h2>
-      <span style="font-size:1.5rem;font-weight:700;color:{score_col}">{score_pct:.0f}%
-        <span style="font-size:.9rem;color:#8b909a">({score_n}/12)</span>
-      </span>
+      <h2 style="margin:0;color:#d98a5e">⚡ SEÑALES ACTIVAS</h2>
+      <span style="font-size:1.5rem;font-weight:700;color:{score_col}">{recuento_txt}</span>
     </div>
     <div class="bar-bg">
       <div class="bar-fg" style="width:{bar_pct}%;background:{score_col}"></div>
     </div>
+    <p style="color:#8b909a;font-size:.8rem;margin-top:8px">{recuento_det}. Una señal se enciende si
+      se aparta 1,5σ o más de su media de diez años, o si su interanual va en la dirección de la tesis
+      en dos lecturas seguidas. Para un precio la variable es el retorno a doce meses, no el nivel.</p>
+    <p style="color:#5c626c;font-size:.78rem;margin-top:6px">{nota_v1}</p>
     <div style="margin-top:16px;padding:14px;background:#020703;border-radius:8px;border-left:3px solid {corr_col}">
       <div style="font-size:1rem;font-weight:700;color:{corr_col}">
         {corr_icon} CORRELACIÓN SOX/COBRE — {corr_label}
@@ -684,8 +941,8 @@ html = f"""<!DOCTYPE html>
         <tr style="border-bottom:1px solid #262a31">
           <th style="padding:6px 10px;text-align:left;color:#8b909a;font-weight:500;font-size:.8em">SEÑAL</th>
           <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">VALOR</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">1 MES</th>
-          <th style="padding:6px 10px;color:#8b909a;font-weight:500;font-size:.8em">CONDICIÓN</th>
+          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">LECTURA</th>
+          <th style="padding:6px 10px;color:#8b909a;font-weight:500;font-size:.8em">REGLA DE DISPARO</th>
           <th style="padding:6px 10px;text-align:center;color:#8b909a;font-weight:500;font-size:.8em"></th>
         </tr>
       </thead>
@@ -712,7 +969,13 @@ html = f"""<!DOCTYPE html>
 
   <!-- Tesis: proyección logística -->
   <div class="card">
-    <h2 style="color:#8b909a">TESIS — V(t) = Capital × (1+r)ᵗ × Φ_L(t) / Φ_L(0)</h2>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="color:#8b909a;margin:0">TESIS — V(t) = Capital × (1+r)ᵗ × Φ_L(t) / Φ_L(0)</h2>
+      <span class="tag" style="background:#d9a85e22;color:#d9a85e;border:1px solid #d9a85e44">ESCENARIO · NO ES UN DATO</span>
+    </div>
+    <p style="color:#d9a85e;font-size:.8rem;margin:8px 0 0">Lo de abajo es una proyección con
+      parámetros elegidos a mano, no una medición. Ninguna de sus cifras entra en el recuento de
+      señales.</p>
     <p style="color:#8b909a;font-size:.8rem;margin-bottom:16px">
       Φ_L(t) = 1 + K / (1 + e<sup>−γ·(t−t₀)</sup>) &nbsp;·&nbsp;
       t₀ = {TESIS_T0} (año {2026 + TESIS_T0}) &nbsp;·&nbsp;
