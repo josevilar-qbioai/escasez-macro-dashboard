@@ -42,8 +42,8 @@ def fval(v, dec=2, unit=""):
     return f"{num_es(v, dec)}{unit}"
 
 def fchg(c, unit="%"):
-    if c is None: return '<span style="color:#888">—</span>'
-    col = "#6cc08a" if c >= 0 else "#d96a5e"
+    if c is None: return '<span style="color:#756f66">—</span>'
+    col = "#3f7d57" if c >= 0 else "#a8412f"
     sign = "+" if c >= 0 else ""
     return f'<span style="color:{col}">{sign}{num_es(abs(c), 1) if c >= 0 else "−" + num_es(abs(c), 1)}{unit}</span>'
 
@@ -316,30 +316,30 @@ score_pct = score_n / len(checks) * 100
 # El rotulo sale del recuento nuevo, no del porcentaje de las reglas viejas.
 _frac = (len(ACTIVAS) / len(RECIENTES)) if RECIENTES else 0
 if not RECIENTES:
-    score_label, score_col = "SIN DATO RECIENTE", "#5c626c"
+    score_label, score_col = "SIN DATO RECIENTE", "#756f66"
 elif _frac >= 0.65:
-    score_label, score_col = "TESIS EN MARCHA", "#6cc08a"
+    score_label, score_col = "TESIS EN MARCHA", "#3f7d57"
 elif _frac >= 0.40:
-    score_label, score_col = "SEÑALES MIXTAS", "#d9a85e"
+    score_label, score_col = "SEÑALES MIXTAS", "#9a6d1f"
 else:
-    score_label, score_col = "POCAS SEÑALES ACTIVAS", "#d96a5e"
+    score_label, score_col = "POCAS SEÑALES ACTIVAS", "#a8412f"
 
 # Correlación SOX/Cobre
 if sox_up and cop_up:
     corr_icon, corr_label, corr_col, corr_msg = (
-        "●", "ERA DE CONSTRUCCIÓN", "#6cc08a",
+        "●", "ERA DE CONSTRUCCIÓN", "#3f7d57",
         "Mantener metales + IA — tesis completa en marcha")
 elif sox_up and not cop_up:
     corr_icon, corr_label, corr_col, corr_msg = (
-        "●", "DIVERGENCIA · ALERTA", "#d96a5e",
+        "●", "DIVERGENCIA · ALERTA", "#a8412f",
         "Vigilar rotación: reducir mineras, reforzar IA pura")
 elif not sox_up and cop_up:
     corr_icon, corr_label, corr_col, corr_msg = (
-        "●", "ESCASEZ FÍSICA", "#d9a85e",
+        "●", "ESCASEZ FÍSICA", "#9a6d1f",
         "Metales fuertes — esperar confirmación de rebote en SOX")
 else:
     corr_icon, corr_label, corr_col, corr_msg = (
-        "●", "CONTRACCIÓN", "#d96a5e",
+        "●", "CONTRACCIÓN", "#a8412f",
         "Modo defensivo — esperar estabilización")
 
 # ── Frescura del dato y fuentes que no respondieron ──────────────────────────
@@ -384,11 +384,11 @@ if fuentes_caidas:
                   "Las señales que dependen de esas fuentes no son fiables hoy.")
 
 if avisos:
-    aviso_html = ('<div class="card" style="border-color:#d9a85e;background:#241f0e">'
-                  '<div style="color:#d9a85e;font-size:.72rem;letter-spacing:.12em;'
+    aviso_html = ('<div class="card" style="border-color:#9a6d1f;background:#f6eedd">'
+                  '<div style="color:#9a6d1f;font-size:.72rem;letter-spacing:.12em;'
                   'text-transform:uppercase;margin-bottom:8px">Aviso de datos</div>'
                   + "".join(f'<p style="margin:0 0 6px;font-size:.88rem;'
-                            f'color:#e8dfc0">{a}</p>' for a in avisos)
+                            f'color:#7a5a1a">{a}</p>' for a in avisos)
                   + '</div>')
 else:
     aviso_html = ""
@@ -468,9 +468,9 @@ TESIS_T0      = 5        # año de inflexión (2026 + 5 = 2031)
 TESIS_YEARS   = 10
 
 TESIS_SCEN = {
-    "BASE":      {"r": 0.20, "K": 2.0, "gamma": 0.50, "col": "#6cc08a",  "col_bg": "#6cc08a22"},
-    "ÓPTIMO":    {"r": 0.25, "K": 4.0, "gamma": 0.90, "col": "#d9a85e",  "col_bg": "#d9a85e22"},
-    "ACELERADO": {"r": 0.30, "K": 6.0, "gamma": 1.50, "col": "#8b909a",  "col_bg": "#8b909a22"},
+    "BASE":      {"r": 0.20, "K": 2.0, "gamma": 0.50, "col": "#3f7d57",  "col_bg": "#6cc08a22"},
+    "ÓPTIMO":    {"r": 0.25, "K": 4.0, "gamma": 0.90, "col": "#9a6d1f",  "col_bg": "#d9a85e22"},
+    "ACELERADO": {"r": 0.30, "K": 6.0, "gamma": 1.50, "col": "#6b6660",  "col_bg": "#8b909a22"},
 }
 
 def phi_L(t, K, gamma, t0=TESIS_T0):
@@ -504,15 +504,15 @@ def svg_line_chart(series, w=640, h=220):
     for frac in [0, 0.25, 0.5, 0.75, 1.0]:
         y = pad_t + (1 - frac) * (h - pad_t - pad_b)
         val = mn + frac * rng
-        elems.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w-pad_r}" y2="{y:.1f}" stroke="#262a31" stroke-width="1"/>')
+        elems.append(f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w-pad_r}" y2="{y:.1f}" stroke="#e3dbcd" stroke-width="1"/>')
         label = f"€{val/1000:.0f}K" if val >= 1000 else f"€{val:.0f}"
-        elems.append(f'<text x="{pad_l-4}" y="{y+4:.1f}" text-anchor="end" font-size="9" fill="#8b909a">{label}</text>')
+        elems.append(f'<text x="{pad_l-4}" y="{y+4:.1f}" text-anchor="end" font-size="9" fill="#6b6660">{label}</text>')
     # Eje X: años
     for i in range(n_pts):
         x = cx(i)
         yr = 2026 + i
         if i % 2 == 0:
-            elems.append(f'<text x="{x:.1f}" y="{h-6}" text-anchor="middle" font-size="9" fill="#8b909a">{yr}</text>')
+            elems.append(f'<text x="{x:.1f}" y="{h-6}" text-anchor="middle" font-size="9" fill="#6b6660">{yr}</text>')
     # Curvas
     for lbl, vals, col in series:
         pts = " ".join(f"{cx(i):.1f},{cy(v):.1f}" for i, v in enumerate(vals))
@@ -536,13 +536,13 @@ def tesis_table_html():
     for t in range(TESIS_YEARS + 1):
         yr = 2026 + t
         bold = ' style="font-weight:700"' if t in (0, 5, 10) else ""
-        row = f'<tr{bold}><td style="padding:4px 10px;color:#8b909a">{yr}</td>'
+        row = f'<tr{bold}><td style="padding:4px 10px;color:#6b6660">{yr}</td>'
         for name, sc in TESIS_SCEN.items():
             v = tesis_data[name][t]
             vs = f"€{num_es(v, 0)}"
             mult = v / TESIS_CAPITAL
             row += (f'<td style="padding:4px 10px;text-align:right;color:{sc["col"]}">'
-                    f'{vs} <span style="color:#8b909a;font-size:.8em">×{num_es(mult, 1)}</span></td>')
+                    f'{vs} <span style="color:#6b6660;font-size:.8em">×{num_es(mult, 1)}</span></td>')
         rows += row + "</tr>\n"
     return rows
 
@@ -556,9 +556,9 @@ def tesis_params_html():
         f10 = tesis_data[name][10]
         rows += (f'<tr>'
                  f'<td style="padding:6px 10px;color:{sc["col"]};font-weight:700">{name}</td>'
-                 f'<td style="padding:6px 10px;text-align:right;color:#6cc08a">{sc["r"]:.0%}</td>'
-                 f'<td style="padding:6px 10px;text-align:right;color:#6cc08a">{num_es(sc["K"], 1)}</td>'
-                 f'<td style="padding:6px 10px;text-align:right;color:#6cc08a">{num_es(sc["gamma"], 2)}</td>'
+                 f'<td style="padding:6px 10px;text-align:right;color:#3f7d57">{sc["r"]:.0%}</td>'
+                 f'<td style="padding:6px 10px;text-align:right;color:#3f7d57">{num_es(sc["K"], 1)}</td>'
+                 f'<td style="padding:6px 10px;text-align:right;color:#3f7d57">{num_es(sc["gamma"], 2)}</td>'
                  f'<td style="padding:6px 10px;text-align:right;color:{sc["col"]}">€{num_es(f5, 0)}</td>'
                  f'<td style="padding:6px 10px;text-align:right;color:{sc["col"]}">€{num_es(f10, 0)}</td>'
                  f'</tr>\n')
@@ -670,7 +670,7 @@ def svg_bar_chart(data, w=640, h=160):
         lbl_y  = h - 4
         bars.append(
             f'<text x="{x+bw2/2:.1f}" y="{lbl_y}" text-anchor="middle" '
-            f'font-size="9" fill="#888">{lbl}</text>')
+            f'font-size="9" fill="#756f66">{lbl}</text>')
         sign = "+" if v >= 0 else ""
         val_y = y - 4 if v >= 0 else y + bar_h + 10
         bars.append(
@@ -680,7 +680,7 @@ def svg_bar_chart(data, w=640, h=160):
     # Zero line
     bars.append(
         f'<line x1="{pad}" y1="{zero_y:.1f}" x2="{w-pad}" y2="{zero_y:.1f}" '
-        f'stroke="#444" stroke-width="1"/>')
+        f'stroke="#6b6660" stroke-width="1"/>')
 
     return (f'<svg viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg" '
             f'style="width:100%;height:{h}px;display:block">'
@@ -693,28 +693,28 @@ for k, lbl in [("SOX","SOX"), ("COPPER","Cobre"), ("NASDAQ","NASDAQ"),
                 ("BTC","BTC"), ("URANIUM","Uranio"), ("XLU","XLU"),
                 ("GOLD","Oro"), ("SP500","S&P500")]:
     v = ind.get(k, {}).get("chg_1mes")
-    col = "#6cc08a" if (v is not None and v >= 0) else "#d96a5e"
+    col = "#3f7d57" if (v is not None and v >= 0) else "#a8412f"
     chart_data.append((lbl, v, col))
 
 chart_svg = svg_bar_chart(chart_data)
 
 # ── Señales por pilar (HTML) ──────────────────────────────────────────────────
 def signal_row(icon, label, val_s, chg_html, condition, ok):
-    dot = '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#6cc08a;vertical-align:middle"></span>' if ok else \
-          '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#d96a5e;vertical-align:middle"></span>'
+    dot = '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#3f7d57;vertical-align:middle"></span>' if ok else \
+          '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#a8412f;vertical-align:middle"></span>'
     return f"""
         <tr>
-          <td style="padding:6px 10px;color:#ccc">{icon} {label}</td>
-          <td style="padding:6px 10px;color:#fff;text-align:right">{val_s}</td>
+          <td style="padding:6px 10px;color:#1a1a18">{icon} {label}</td>
+          <td style="padding:6px 10px;color:#1a1a18;text-align:right">{val_s}</td>
           <td style="padding:6px 10px;text-align:right">{chg_html}</td>
-          <td style="padding:6px 10px;color:#666;font-size:.85em">{condition}</td>
+          <td style="padding:6px 10px;color:#6b6660;font-size:.85em">{condition}</td>
           <td style="padding:6px 10px;text-align:center">{dot}</td>
         </tr>"""
 
-COLOR_PILAR = {"AUTOREPLICACIÓN IA": "#d98a5e", "ESCASEZ DIGITAL": "#d9a85e",
-               "ENERGÍA Y RED": "#fb923c", "ESCASEZ FÍSICA": "#6cc08a",
-               "RESILIENCIA": "#8b909a"}
-PUNTO = {"activa": "#6cc08a", "no_activa": "#d96a5e", "gris": "#5c626c", "sin_dato": "#5c626c"}
+COLOR_PILAR = {"AUTOREPLICACIÓN IA": "#8a5a3c", "ESCASEZ DIGITAL": "#9a6d1f",
+               "ENERGÍA Y RED": "#b45309", "ESCASEZ FÍSICA": "#3f7d57",
+               "RESILIENCIA": "#6b6660"}
+PUNTO = {"activa": "#3f7d57", "no_activa": "#a8412f", "gris": "#756f66", "sin_dato": "#756f66"}
 
 
 ESTADO_TXT = {"activa": "activa", "no_activa": "no", "gris": "atrasado", "sin_dato": "sin dato"}
@@ -731,24 +731,24 @@ def fila_senal(s):
 
     # Interanual y desviación, cada uno en su columna y con su signo.
     if s["r12"] is not None:
-        c_r12 = "#6cc08a" if s["r12"] >= 0 else "#d96a5e"
+        c_r12 = "#3f7d57" if s["r12"] >= 0 else "#a8412f"
         r12_s = f'<span style="color:{c_r12}">{"+" if s["r12"] >= 0 else "−"}{num_es(abs(s["r12"]*100), 1)} %</span>'
     else:
-        r12_s = '<span style="color:#5c626c">—</span>'
+        r12_s = '<span style="color:#756f66">—</span>'
     if s["z"] is not None:
         fuerte = abs(s["z"]) >= Z_UMBRAL
-        z_s = (f'<span style="color:{"#d98a5e" if fuerte else "#8b909a"};'
+        z_s = (f'<span style="color:{"#8a5a3c" if fuerte else "#6b6660"};'
                f'font-weight:{700 if fuerte else 400}">{"+" if s["z"] >= 0 else "−"}{num_es(abs(s["z"]), 2)}σ</span>')
     elif s["modo"] == "umbral":
-        z_s = f'<span style="color:#8b909a">{s["regla"]}</span>'
+        z_s = f'<span style="color:#6b6660">{s["regla"]}</span>'
     else:
-        z_s = '<span style="color:#5c626c">—</span>'
+        z_s = '<span style="color:#756f66">—</span>'
 
     return f"""
         <tr{opaco} title="{esc_attr(s['detalle'])}">
-          <td style="padding:7px 10px;color:#e7e8ea">{s['etiqueta']}
-              <div style="color:#5c626c;font-size:.72em">{s['evidencia']} · {s['fecha'] or '—'}</div></td>
-          <td style="padding:7px 10px;color:#fff;text-align:right">{val}</td>
+          <td style="padding:7px 10px;color:#1a1a18">{s['etiqueta']}
+              <div style="color:#756f66;font-size:.72em">{s['evidencia']} · {s['fecha'] or '—'}</div></td>
+          <td style="padding:7px 10px;color:#1a1a18;text-align:right">{val}</td>
           <td style="padding:7px 10px;text-align:right">{r12_s}</td>
           <td style="padding:7px 10px;text-align:right">{z_s}</td>
           <td style="padding:7px 10px;text-align:right;color:{col};font-size:.8em;white-space:nowrap">
@@ -761,7 +761,7 @@ _pilar = None
 for s in senales:
     if s["pilar"] != _pilar:
         _pilar = s["pilar"]
-        c = COLOR_PILAR.get(_pilar, "#8b909a")
+        c = COLOR_PILAR.get(_pilar, "#6b6660")
         signals_html += (f'<tr><td colspan="5" style="padding:8px 10px 2px;color:{c};font-weight:bold;'
                          f'font-size:.8em;letter-spacing:.1em">{_pilar}</td></tr>')
     signals_html += fila_senal(s)
@@ -769,9 +769,9 @@ for s in senales:
 # Contexto
 def ctx_row(k, label, dec=2, unit=""):
     v, c1m, _ = gv(k)
-    return f"""<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #262a31">
-      <span style="color:#8b909a">{label}</span>
-      <span style="color:#fff">{fval(v,dec,unit)}&nbsp;&nbsp;{fchg(c1m)}</span>
+    return f"""<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e3dbcd">
+      <span style="color:#6b6660">{label}</span>
+      <span style="color:#1a1a18">{fval(v,dec,unit)}&nbsp;&nbsp;{fchg(c1m)}</span>
     </div>"""
 
 ctx_html  = ctx_row("SP500",  "S&P 500",    0)
@@ -799,20 +799,20 @@ if fred_present:
 
 fred_card = f"""
   <div class="card">
-    <h2 style="color:#8b909a">RÉGIMEN MACRO · FRED</h2>
+    <h2 style="color:#6b6660">RÉGIMEN MACRO · FRED</h2>
     <div style="overflow-x:auto">
     <table>
-      <thead><tr style="border-bottom:1px solid #262a31">
-        <th style="padding:6px 10px;text-align:left;color:#8b909a;font-weight:500;font-size:.8em">SEÑAL</th>
-        <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">VALOR</th>
-        <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">1 MES</th>
-        <th style="padding:6px 10px;color:#8b909a;font-weight:500;font-size:.8em">CONDICIÓN</th>
-        <th style="padding:6px 10px;text-align:center;color:#8b909a;font-weight:500;font-size:.8em"></th>
+      <thead><tr style="border-bottom:1px solid #e3dbcd">
+        <th style="padding:6px 10px;text-align:left;color:#6b6660;font-weight:500;font-size:.8em">SEÑAL</th>
+        <th style="padding:6px 10px;text-align:right;color:#6b6660;font-weight:500;font-size:.8em">VALOR</th>
+        <th style="padding:6px 10px;text-align:right;color:#6b6660;font-weight:500;font-size:.8em">1 MES</th>
+        <th style="padding:6px 10px;color:#6b6660;font-weight:500;font-size:.8em">CONDICIÓN</th>
+        <th style="padding:6px 10px;text-align:center;color:#6b6660;font-weight:500;font-size:.8em"></th>
       </tr></thead>
       <tbody>{fred_html}</tbody>
     </table>
     </div>
-    <p style="color:#262a31;font-size:.72rem;margin-top:8px">Fuente: FRED (Fed de San Luis). Los «gates» del régimen: tipos reales, liquidez (M2), balance de la Fed, crédito e inflación esperada.</p>
+    <p style="color:#e3dbcd;font-size:.72rem;margin-top:8px">Fuente: FRED (Fed de San Luis). Los «gates» del régimen: tipos reales, liquidez (M2), balance de la Fed, crédito e inflación esperada.</p>
   </div>""" if fred_present else ""
 
 # ── Escasez física: inventarios (cobre LME, uranio spot) ───────────────────────
@@ -824,20 +824,20 @@ if ind.get("URANIUM_SPOT") is not None:
 
 fund_card = f"""
   <div class="card">
-    <h2 style="color:#8b909a">ESCASEZ FÍSICA · INVENTARIOS</h2>
+    <h2 style="color:#6b6660">ESCASEZ FÍSICA · INVENTARIOS</h2>
     <div style="overflow-x:auto">
     <table>
-      <thead><tr style="border-bottom:1px solid #262a31">
-        <th style="padding:6px 10px;text-align:left;color:#8b909a;font-weight:500;font-size:.8em">SEÑAL</th>
-        <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">VALOR</th>
-        <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">CAMBIO</th>
-        <th style="padding:6px 10px;color:#8b909a;font-weight:500;font-size:.8em">CONDICIÓN</th>
-        <th style="padding:6px 10px;text-align:center;color:#8b909a;font-weight:500;font-size:.8em"></th>
+      <thead><tr style="border-bottom:1px solid #e3dbcd">
+        <th style="padding:6px 10px;text-align:left;color:#6b6660;font-weight:500;font-size:.8em">SEÑAL</th>
+        <th style="padding:6px 10px;text-align:right;color:#6b6660;font-weight:500;font-size:.8em">VALOR</th>
+        <th style="padding:6px 10px;text-align:right;color:#6b6660;font-weight:500;font-size:.8em">CAMBIO</th>
+        <th style="padding:6px 10px;color:#6b6660;font-weight:500;font-size:.8em">CONDICIÓN</th>
+        <th style="padding:6px 10px;text-align:center;color:#6b6660;font-weight:500;font-size:.8em"></th>
       </tr></thead>
       <tbody>{fund_html}</tbody>
     </table>
     </div>
-    <p style="color:#262a31;font-size:.72rem;margin-top:8px">Inventario de cobre en almacenes LME (Westmetall) y precio spot del uranio U3O8 (Yellowcake plc). Stock de cobre cayendo o uranio al alza = escasez física.</p>
+    <p style="color:#e3dbcd;font-size:.72rem;margin-top:8px">Inventario de cobre en almacenes LME (Westmetall) y precio spot del uranio U3O8 (Yellowcake plc). Stock de cobre cayendo o uranio al alza = escasez física.</p>
   </div>""" if fund_html else ""
 
 # ── Generar HTML ──────────────────────────────────────────────────────────────
@@ -848,37 +848,32 @@ html = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <title>⚡ Tesis Escasez y Resiliencia</title>
 <style>
   *{{box-sizing:border-box;margin:0;padding:0}}
   :root{{
-    --bg:#0d0e11; --card:#14161a; --card2:#191c21; --border:#262a31;
-    --text:#e7e8ea; --muted:#8b909a; --faint:#5c626c; --accent:#d98a5e;
+    --bg:#faf7f2; --card:#ffffff; --card2:#f4efe7; --border:#e3dbcd;
+    --text:#1a1a18; --muted:#6b6660; --faint:#756f66; --accent:#8a5a3c;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --serif:"Spectral",Georgia,"Times New Roman",serif;
   }}
-  html,body{{background:#0d0e11}}
-  body{{background:#0d0e11;
-    color:var(--text);font-family:"IBM Plex Mono",ui-monospace,monospace;min-height:100vh;
-    text-shadow:0 0 4px rgba(57,255,136,.5),0 0 12px rgba(57,255,136,.22);
-    -webkit-font-smoothing:antialiased;animation:flick 7s infinite steps(60)}}
-  @keyframes flick{{0%,96%,100%{{opacity:1}}97%{{opacity:.94}}98%{{opacity:.99}}}}
-  body::before{{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;
-    background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.22) 3px,rgba(0,0,0,.22) 4px);
-    mix-blend-mode:multiply}}
-  body::after{{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;
-    background:none}}
-  .num,.val,.kpi .val,table td,table th{{font-variant-numeric:tabular-nums}}
+  html,body{{background:var(--bg)}}
+  body{{background:var(--bg);
+    color:var(--text);font-family:var(--serif);font-size:15px;line-height:1.55;min-height:100vh;
+    -webkit-font-smoothing:antialiased}}
+  .num,.val,.kpi .val,table td,table th,.upd,.tag{{font-family:var(--mono);font-variant-numeric:tabular-nums}}
   .wrap{{max-width:920px;margin:0 auto;padding:30px 18px 56px;position:relative;z-index:1}}
-  h1{{font-family:"Space Grotesk",system-ui,sans-serif;font-size:2.5rem;font-weight:400;letter-spacing:1px;color:var(--accent);line-height:.95}}
-  h2{{font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}}
-  .card{{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px 22px;margin-bottom:16px}}
+  h1{{font-family:var(--serif);font-size:2.4rem;font-weight:600;letter-spacing:0;color:var(--accent);line-height:1.05}}
+  h2{{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}}
+  .card{{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 2px rgba(26,26,24,.04)}}
   .grid2{{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
   @media(max-width:600px){{.grid2{{grid-template-columns:1fr}}.wrap{{padding:20px 12px 44px}}}}
   .kpi{{text-align:center}}
-  .kpi .val{{font-family:"Space Grotesk",system-ui,sans-serif;font-size:2.3rem;font-weight:400;line-height:1;color:var(--accent)}}
+  .kpi .val{{font-size:2rem;font-weight:500;line-height:1;color:var(--accent)}}
   .kpi .lbl{{font-size:.7rem;color:var(--muted);margin-top:5px;text-transform:uppercase;letter-spacing:.12em}}
   table{{width:100%;border-collapse:collapse;font-size:.9rem}}
-  .bar-bg{{background:#1d2127;border:1px solid var(--border);border-radius:4px;height:14px;overflow:hidden;margin:10px 0}}
+  .bar-bg{{background:#e9e1d4;border:1px solid var(--border);border-radius:4px;height:14px;overflow:hidden;margin:10px 0}}
   .bar-fg{{height:14px;transition:width .4s;}}
   .tag{{display:inline-block;padding:3px 12px;border:1px solid currentColor;border-radius:4px;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}}
   .upd{{color:var(--muted);font-size:.78rem}}
@@ -892,7 +887,7 @@ html = f"""<!DOCTYPE html>
   <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:8px">
     <div>
       <h1>⚡ Tesis Escasez y Resiliencia</h1>
-      <p style="color:#8b909a;font-size:.85rem;margin-top:4px">
+      <p style="color:#6b6660;font-size:.85rem;margin-top:4px">
         V(t) = Capital × (1+r)ᵗ × Φ_L(t) &nbsp;·&nbsp; Qmetrika Labs
       </p>
     </div>
@@ -909,22 +904,22 @@ html = f"""<!DOCTYPE html>
   <!-- Score y correlación SOX/Cobre -->
   <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
-      <h2 style="margin:0;color:#d98a5e">⚡ SEÑALES ACTIVAS</h2>
+      <h2 style="margin:0;color:#8a5a3c">⚡ SEÑALES ACTIVAS</h2>
       <span style="font-size:1.5rem;font-weight:700;color:{score_col}">{recuento_txt}</span>
     </div>
     <div class="bar-bg">
       <div class="bar-fg" style="width:{bar_pct}%;background:{score_col}"></div>
     </div>
-    <p style="color:#8b909a;font-size:.8rem;margin-top:8px">{recuento_det}. Una señal se enciende si
+    <p style="color:#6b6660;font-size:.8rem;margin-top:8px">{recuento_det}. Una señal se enciende si
       se aparta 1,5σ o más de su media de diez años, o si su interanual va en la dirección de la tesis
       en dos lecturas seguidas. Para un precio la variable es el retorno a doce meses, no el nivel.</p>
-    <p style="color:#5c626c;font-size:.78rem;margin-top:6px">{nota_v1}</p>
-    <div style="margin-top:16px;padding:14px;background:#020703;border-radius:8px;border-left:3px solid {corr_col}">
+    <p style="color:#756f66;font-size:.78rem;margin-top:6px">{nota_v1}</p>
+    <div style="margin-top:16px;padding:14px;background:#f4efe7;border-radius:8px;border-left:3px solid {corr_col}">
       <div style="font-size:1rem;font-weight:700;color:{corr_col}">
         {corr_icon} CORRELACIÓN SOX/COBRE — {corr_label}
       </div>
-      <div style="color:#8b909a;font-size:.85rem;margin-top:6px">{corr_msg}</div>
-      <div style="color:#8b909a;font-size:.8rem;margin-top:8px">
+      <div style="color:#6b6660;font-size:.85rem;margin-top:6px">{corr_msg}</div>
+      <div style="color:#6b6660;font-size:.8rem;margin-top:8px">
         SOX {fval(sox_v,2)} ({fchg(sox_1m)}/1M) &nbsp;·&nbsp; Cobre {fval(cop_v,3,"$")} ({fchg(cop_1m)}/1M)
       </div>
     </div>
@@ -933,24 +928,24 @@ html = f"""<!DOCTYPE html>
   <!-- KPIs rápidos -->
   <div class="grid2">
     <div class="card kpi">
-      <div class="val" style="color:#d98a5e">{fval(sox_v,0)}</div>
+      <div class="val" style="color:#8a5a3c">{fval(sox_v,0)}</div>
       <div class="lbl">SOX Semiconductores</div>
       <div style="margin-top:6px">{fchg(sox_1m)} en 1 mes</div>
     </div>
     <div class="card kpi">
-      <div class="val" style="color:#fb923c">{fval(cop_v,3,"$")}</div>
+      <div class="val" style="color:#b45309">{fval(cop_v,3,"$")}</div>
       <div class="lbl">Cobre (USD/lb)</div>
       <div style="margin-top:6px">{fchg(cop_1m)} en 1 mes</div>
     </div>
     <div class="card kpi">
-      <div class="val" style="color:#d9a85e">₿ {fval(btc_v,0,"€")}</div>
+      <div class="val" style="color:#9a6d1f">₿ {fval(btc_v,0,"€")}</div>
       <div class="lbl">Bitcoin (EUR)</div>
       <div style="margin-top:6px">{fchg(btc_1m)} en 1 mes</div>
     </div>
     <div class="card kpi">
-      <div class="val" style="color:#8b909a">{fval(vix_v,1)}</div>
+      <div class="val" style="color:#6b6660">{fval(vix_v,1)}</div>
       <div class="lbl">VIX Volatilidad</div>
-      <div style="margin-top:6px;color:{'#6cc08a' if vix_ok else '#d96a5e'}">
+      <div style="margin-top:6px;color:{'#3f7d57' if vix_ok else '#a8412f'}">
         {'< 20 — entorno favorable' if vix_ok else '≥ 20 — precaución'}
       </div>
     </div>
@@ -958,28 +953,28 @@ html = f"""<!DOCTYPE html>
 
   <!-- Gráfico variación 1M -->
   <div class="card">
-    <h2 style="color:#8b909a">VARIACIÓN 1 MES — INDICADORES CLAVE</h2>
+    <h2 style="color:#6b6660">VARIACIÓN 1 MES — INDICADORES CLAVE</h2>
     {chart_svg}
   </div>
 
   <!-- Señales por pilar -->
   <div class="card">
-    <h2 style="color:#8b909a">SEÑALES POR PILAR</h2>
+    <h2 style="color:#6b6660">SEÑALES POR PILAR</h2>
     <div style="overflow-x:auto">
     <table>
       <thead>
-        <tr style="border-bottom:1px solid #262a31">
-          <th style="padding:6px 10px;text-align:left;color:#8b909a;font-weight:500;font-size:.8em">SEÑAL</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">VALOR</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">INTERANUAL</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">DESVIACIÓN</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-weight:500;font-size:.8em">ESTADO</th>
+        <tr style="border-bottom:1px solid #e3dbcd">
+          <th style="padding:6px 10px;text-align:left;color:#6b6660;font-weight:500;font-size:.8em">SEÑAL</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-weight:500;font-size:.8em">VALOR</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-weight:500;font-size:.8em">INTERANUAL</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-weight:500;font-size:.8em">DESVIACIÓN</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-weight:500;font-size:.8em">ESTADO</th>
         </tr>
       </thead>
       <tbody>{signals_html}</tbody>
     </table>
     </div>
-    <p style="color:#5c626c;font-size:.75rem;margin-top:10px">Interanual: variación a doce meses.
+    <p style="color:#756f66;font-size:.75rem;margin-top:10px">Interanual: variación a doce meses.
       Desviación: a cuántas σ está ese interanual de su media de diez años; en naranja cuando llega
       a 1,5σ. En las dos señales de resiliencia la variable es el nivel, no el retorno, y en esa
       columna va su umbral. M es dato medido y D derivado; la fecha es la del dato, no la de hoy.</p>
@@ -993,7 +988,7 @@ html = f"""<!DOCTYPE html>
 
   <!-- Contexto -->
   <div class="card">
-    <h2 style="color:#8b909a">CONTEXTO DE MERCADO</h2>
+    <h2 style="color:#6b6660">CONTEXTO DE MERCADO</h2>
     {ctx_html}
   </div>
 
@@ -1004,13 +999,13 @@ html = f"""<!DOCTYPE html>
   <!-- Tesis: proyección logística -->
   <div class="card">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <h2 style="color:#8b909a;margin:0">TESIS — V(t) = Capital × (1+r)ᵗ × Φ_L(t) / Φ_L(0)</h2>
-      <span class="tag" style="background:#d9a85e22;color:#d9a85e;border:1px solid #d9a85e44">ESCENARIO · NO ES UN DATO</span>
+      <h2 style="color:#6b6660;margin:0">TESIS — V(t) = Capital × (1+r)ᵗ × Φ_L(t) / Φ_L(0)</h2>
+      <span class="tag" style="background:#d9a85e22;color:#9a6d1f;border:1px solid #d9a85e44">ESCENARIO · NO ES UN DATO</span>
     </div>
-    <p style="color:#d9a85e;font-size:.8rem;margin:8px 0 0">Lo de abajo es una proyección con
+    <p style="color:#9a6d1f;font-size:.8rem;margin:8px 0 0">Lo de abajo es una proyección con
       parámetros elegidos a mano, no una medición. Ninguna de sus cifras entra en el recuento de
       señales.</p>
-    <p style="color:#8b909a;font-size:.8rem;margin-bottom:16px">
+    <p style="color:#6b6660;font-size:.8rem;margin-bottom:16px">
       Φ_L(t) = 1 + K / (1 + e<sup>−γ·(t−t₀)</sup>) &nbsp;·&nbsp;
       t₀ = {TESIS_T0} (año {2026 + TESIS_T0}) &nbsp;·&nbsp;
       Inversión ejemplo: €{num_es(TESIS_CAPITAL, 0)}
@@ -1031,13 +1026,13 @@ html = f"""<!DOCTYPE html>
     <div style="overflow-x:auto;margin-top:16px">
     <table>
       <thead>
-        <tr style="border-bottom:1px solid #262a31">
-          <th style="padding:6px 10px;text-align:left;color:#8b909a;font-size:.8em">ESCENARIO</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-size:.8em">r</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-size:.8em">K</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-size:.8em">γ</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-size:.8em">€ año 5</th>
-          <th style="padding:6px 10px;text-align:right;color:#8b909a;font-size:.8em">€ año 10</th>
+        <tr style="border-bottom:1px solid #e3dbcd">
+          <th style="padding:6px 10px;text-align:left;color:#6b6660;font-size:.8em">ESCENARIO</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-size:.8em">r</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-size:.8em">K</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-size:.8em">γ</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-size:.8em">€ año 5</th>
+          <th style="padding:6px 10px;text-align:right;color:#6b6660;font-size:.8em">€ año 10</th>
         </tr>
       </thead>
       <tbody>{tesis_params_rows}</tbody>
@@ -1046,14 +1041,14 @@ html = f"""<!DOCTYPE html>
 
     <!-- Tabla año a año -->
     <details style="margin-top:16px">
-      <summary style="color:#8b909a;font-size:.8rem;cursor:pointer;user-select:none">
+      <summary style="color:#6b6660;font-size:.8rem;cursor:pointer;user-select:none">
         Ver proyección año a año ▸
       </summary>
       <div style="overflow-x:auto;margin-top:10px">
       <table>
         <thead>
-          <tr style="border-bottom:1px solid #262a31">
-            <th style="padding:4px 10px;text-align:left;color:#8b909a;font-size:.8em">AÑO</th>
+          <tr style="border-bottom:1px solid #e3dbcd">
+            <th style="padding:4px 10px;text-align:left;color:#6b6660;font-size:.8em">AÑO</th>
             {"".join(f'<th style="padding:4px 10px;text-align:right;color:{sc["col"]};font-size:.8em">{name}</th>' for name, sc in TESIS_SCEN.items())}
           </tr>
         </thead>
@@ -1064,7 +1059,7 @@ html = f"""<!DOCTYPE html>
   </div>
 
   <!-- Footer -->
-  <div style="text-align:center;color:#262a31;font-size:.75rem;margin-top:24px;line-height:1.8">
+  <div style="text-align:center;color:#e3dbcd;font-size:.75rem;margin-top:24px;line-height:1.8">
     V(t) = Capital × (1+r)ᵗ × Φ_L(t) &nbsp;·&nbsp; Φ_L(t) = 1 + K/(1+e^(−γ·(t−t₀)))<br>
     Fuente: Yahoo Finance · Actualizado: {updated}<br>
     Qmetrika Labs
