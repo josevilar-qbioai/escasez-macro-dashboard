@@ -469,7 +469,7 @@ TESIS_YEARS   = 10
 
 TESIS_SCEN = {
     "BASE":      {"r": 0.20, "K": 2.0, "gamma": 0.50, "col": "#6cc08a",  "col_bg": "#6cc08a22"},
-    "ÓPTIMO":    {"r": 0.25, "K": 4.0, "gamma": 0.90, "col": "#d9a85e",  "col_bg": "#d9a85e22"},
+    "INTERMEDIO":   {"r": 0.25, "K": 4.0, "gamma": 0.90, "col": "#d9a85e",  "col_bg": "#d9a85e22"},
     "ACELERADO": {"r": 0.30, "K": 6.0, "gamma": 1.50, "col": "#8b909a",  "col_bg": "#8b909a22"},
 }
 
